@@ -616,7 +616,68 @@
       font-size: 16px;
       font-weight: 800;
       color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
+    .shift-time-input {
+      width: 100%;
+      min-width: 0;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      background: transparent;
+      border: 1px dashed transparent;
+      border-radius: 5px;
+      padding: 1px 4px;
+      margin-left: -4px;
+      transition: all 0.15s ease;
+    }
+    .shift-time-input:hover {
+      border-color: #d97706;
+      background: #fffbeb;
+    }
+    .shift-time-input:focus {
+      outline: none;
+      border: 1px solid #b91c1c;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.14);
+    }
+    .shift-desc-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px dashed transparent;
+      border-radius: 4px;
+      padding: 1px 4px;
+      margin: -4px 0 2px -4px;
+      transition: all 0.15s ease;
+    }
+    .shift-desc-input:hover {
+      border-color: #d1d5db;
+      background: #fffbeb;
+    }
+    .shift-desc-input:focus {
+      outline: none;
+      border: 1px solid #d97706;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+    .rule-reset-btn {
+      background: #fff;
+      border: 1px solid #d97706;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .rule-reset-btn:hover { background: #fef3c7; }
     .shift-desc { font-size: 11.5px; color: var(--text-muted); margin-top: -5px; }
 
     .soldier-box {
@@ -1059,8 +1120,9 @@
       <div class="rule-banner">
         <div class="rule-text">
           <span class="rule-tag">QUY TẮC XOAY VÒNG 5 CA</span>
-          <strong>18:00-22:00 • 22:00-00:00 • 00:00-02:00 • 02:00-04:00 • 04:00-06:00</strong><br />
-          Hôm trước gác <strong>00:00 - 02:00</strong> thì hôm sau xoay tiếp <strong>02:00 - 04:00</strong>. Người vắng được miễn và <strong>bảo lưu nguyên lượt</strong> khi quay lại!
+          <strong id="ruleShiftsSummary">18:00 - 22:00 • 22:00 - 00:00 • 00:00 - 02:00 • 02:00 - 04:00 • 04:00 - 06:00</strong>
+          <button type="button" class="rule-reset-btn" id="btnResetShiftTimes" title="Khôi phục 5 khung giờ gác mặc định">↺ Giờ mặc định</button><br />
+          Hôm trước gác <strong id="ruleShiftExampleA">00:00 - 02:00</strong> thì hôm sau xoay tiếp <strong id="ruleShiftExampleB">02:00 - 04:00</strong>. <em>Bấm trực tiếp vào giờ trên từng thẻ Ca để chỉnh sửa tự do.</em>
         </div>
         <div class="rule-actions">
           <button type="button" class="btn btn-red" id="btnGenerateDay">⚡ CẮT GÁC NGÀY (<span id="btnGenDateLbl"></span>)</button>
@@ -1101,11 +1163,11 @@
               <thead>
                 <tr>
                   <th>Ngày / Thứ</th>
-                  <th>Ca 1 (18:00-22:00)</th>
-                  <th>Ca 2 (22:00-00:00)</th>
-                  <th>🌙 Ca 3 (00:00-02:00)</th>
-                  <th>🌙 Ca 4 (02:00-04:00)</th>
-                  <th>Ca 5 (04:00-06:00)</th>
+                  <th id="wkThShift0">Ca 1 (18:00 - 22:00)</th>
+                  <th id="wkThShift1">Ca 2 (22:00 - 00:00)</th>
+                  <th id="wkThShift2">🌙 Ca 3 (00:00 - 02:00)</th>
+                  <th id="wkThShift3">🌙 Ca 4 (02:00 - 04:00)</th>
+                  <th id="wkThShift4">Ca 5 (04:00 - 06:00)</th>
                   <th>Mật khẩu Hỏi - Đáp</th>
                 </tr>
               </thead>
@@ -1736,13 +1798,43 @@
         'Thiếu úy CN','Trung úy CN','Thượng úy CN','Đại úy CN','Thiếu tá CN','Trung tá CN',
         'Thiếu úy','Trung úy','Thượng úy','Đại úy','Thiếu tá','Trung tá','Thượng tá','Đại tá'
       ];
-      const SHIFTS = [
+      const DEFAULT_SHIFTS = [
         { idx: 0, code: 'CA 1', time: '18:00 - 22:00', short: '18h-22h', desc: 'Ca đầu tối', deep: false },
         { idx: 1, code: 'CA 2', time: '22:00 - 00:00', short: '22h-00h', desc: 'Ca nửa đêm', deep: false },
         { idx: 2, code: 'CA 3', time: '00:00 - 02:00', short: '00h-02h', desc: 'Ca đêm sâu 1 (Trọng điểm)', deep: true },
         { idx: 3, code: 'CA 4', time: '02:00 - 04:00', short: '02h-04h', desc: 'Ca đêm sâu 2 (Trọng điểm)', deep: true },
         { idx: 4, code: 'CA 5', time: '04:00 - 06:00', short: '04h-06h', desc: 'Ca rạng sáng', deep: false }
       ];
+      function formatShortShiftTime(timeStr) {
+        const s = String(timeStr || '').trim();
+        const m = s.match(/(\d{1,2})\s*[:hH]\s*(\d{2})?\s*[-–—]\s*(\d{1,2})\s*[:hH]\s*(\d{2})?/);
+        if (!m) return s || '—';
+        const h1 = m[1].padStart(2, '0');
+        const m1 = m[2] && m[2] !== '00' ? m[2] : '';
+        const h2 = m[3].padStart(2, '0');
+        const m2 = m[4] && m[4] !== '00' ? m[4] : '';
+        return `${h1}h${m1}-${h2}h${m2}`;
+      }
+      function cloneDefaultShifts() {
+        return DEFAULT_SHIFTS.map(s => Object.assign({}, s));
+      }
+      function getShifts() {
+        if (!state || !Array.isArray(state.shifts) || state.shifts.length !== 5) {
+          return cloneDefaultShifts();
+        }
+        return state.shifts.map((s, idx) => {
+          const def = DEFAULT_SHIFTS[idx];
+          const tm = String((s && s.time) || def.time).trim() || def.time;
+          return {
+            idx: idx,
+            code: (s && s.code) || def.code,
+            time: tm,
+            short: formatShortShiftTime(tm),
+            desc: (s && s.desc != null) ? String(s.desc) : def.desc,
+            deep: (s && typeof s.deep === 'boolean') ? s.deep : def.deep
+          };
+        });
+      }
       const ABSENCE_REASONS = ['Nghỉ phép','Trực ban','Nghỉ KGĐ','Công tác','Bệnh xá','Trực CH','Học tập','Khác'];
       const REASON_TO_CODE = {
         'Nghỉ phép': 'di_phep',
@@ -1905,6 +1997,7 @@
             cmdTitle: 'TIỂU ĐOÀN TRƯỞNG',
             cmdName: 'Thiếu tá Trần Mạnh Cường'
           },
+          shifts: cloneDefaultShifts(),
           posts: [
             { id: 'p1', name: 'VỌNG CAO KHO ĐẠN' }
           ],
@@ -1979,7 +2072,7 @@
           locationDescription: p.locationDescription || ''
         }));
 
-        const shiftsOut = SHIFTS.map((sh, idx) => {
+        const shiftsOut = getShifts().map((sh, idx) => {
           const parts = sh.time.split('-').map(s => s.trim());
           return {
             id: `shift_${idx + 1}`,
@@ -2099,6 +2192,22 @@
               cmdTitle: uc.approvedByTitle != null ? uc.approvedByTitle : base.settings.cmdTitle,
               cmdName: uc.approvedByName != null ? uc.approvedByName : base.settings.cmdName
             },
+            shifts: (Array.isArray(uc.shifts) && uc.shifts.length === 5)
+              ? uc.shifts.map((sh, idx) => {
+                  const def = DEFAULT_SHIFTS[idx];
+                  const tm = (sh && sh.displayTime)
+                    ? String(sh.displayTime).trim()
+                    : ((sh && sh.startTime && sh.endTime) ? `${sh.startTime} - ${sh.endTime}` : def.time);
+                  return {
+                    idx: idx,
+                    code: def.code,
+                    time: tm || def.time,
+                    short: formatShortShiftTime(tm || def.time),
+                    desc: (sh && sh.description != null) ? String(sh.description) : def.desc,
+                    deep: (sh && typeof sh.isNightShift === 'boolean') ? sh.isNightShift : def.deep
+                  };
+                })
+              : cloneDefaultShifts(),
             posts: (Array.isArray(uc.posts) && uc.posts.length)
               ? uc.posts.map((p, idx) => ({
                   id: p.id || `post_${idx + 1}`,
@@ -2464,8 +2573,16 @@
         const assigned = dayObj[selectedPostId] || [null, null, null, null, null];
         const prevStats = computeSoldierStats(selectedDate);
 
+        const curShifts = getShifts();
+        const ruleSum = document.getElementById('ruleShiftsSummary');
+        if (ruleSum) ruleSum.textContent = curShifts.map(s => s.time).join(' • ');
+        const exA = document.getElementById('ruleShiftExampleA');
+        const exB = document.getElementById('ruleShiftExampleB');
+        if (exA) exA.textContent = curShifts[2].time;
+        if (exB) exB.textContent = curShifts[3].time;
+
         grid.innerHTML = '';
-        SHIFTS.forEach(sh => {
+        curShifts.forEach(sh => {
           const sid = assigned[sh.idx];
           const sol = state.personnel.find(p => p.id === sid);
           const card = document.createElement('div');
@@ -2475,7 +2592,7 @@
           let rotHtml = `↻ Bấm "Cắt gác ngày" để phân công tự động`;
           if (sol) {
             const pst = prevStats[sol.id];
-            const prevShiftTxt = (pst && pst.lastShiftIdx >= 0) ? SHIFTS[pst.lastShiftIdx].time : 'Chưa có';
+            const prevShiftTxt = (pst && pst.lastShiftIdx >= 0 && curShifts[pst.lastShiftIdx]) ? curShifts[pst.lastShiftIdx].time : 'Chưa có';
             soldierHtml = `
               <div class="soldier-top">
                 <span class="rank-tag">${escHtml(sol.rank)}</span>
@@ -2484,7 +2601,7 @@
               <div class="soldier-name">${escHtml(sol.name)}</div>
               <div class="soldier-role">${escHtml(sol.role || 'Chiến sĩ')}</div>
             `;
-            rotHtml = `↻ Trước: ${prevShiftTxt} → Nay: <strong>${sh.time}</strong>`;
+            rotHtml = `↻ Trước: ${escHtml(prevShiftTxt)} → Nay: <strong>${escHtml(sh.time)}</strong>`;
           }
 
           card.innerHTML = `
@@ -2492,12 +2609,42 @@
               <span class="ca-badge">${sh.code}</span>
               ${sh.deep ? '<span class="deep-badge">🌙 ĐÊM SÂU</span>' : ''}
             </div>
-            <div class="shift-time">🕒 ${sh.time}</div>
-            <div class="shift-desc">${sh.desc}</div>
+            <div class="shift-time">
+              <span>🕒</span>
+              <input type="text" class="shift-time-input" value="${escHtml(sh.time)}" aria-label="Thời gian ${sh.code}" title="Bấm để chỉnh sửa tự do thời gian gác" />
+            </div>
+            <input type="text" class="shift-desc-input" value="${escHtml(sh.desc)}" aria-label="Mô tả ${sh.code}" title="Bấm để chỉnh sửa ghi chú ca gác" />
             <div class="soldier-box">${soldierHtml}</div>
             <div class="rotation-note">${rotHtml}</div>
             <button type="button" class="swap-btn">✎ ĐỔI QUÂN NHÂN</button>
           `;
+
+          const timeInp = card.querySelector('.shift-time-input');
+          const commitTime = () => {
+            const val = timeInp.value.trim();
+            if (!val) { timeInp.value = sh.time; return; }
+            if (val === sh.time) return;
+            if (!Array.isArray(state.shifts) || state.shifts.length !== 5) state.shifts = cloneDefaultShifts();
+            state.shifts[sh.idx].time = val;
+            state.shifts[sh.idx].short = formatShortShiftTime(val);
+            saveState();
+            renderAll();
+            showToast(`Đã đổi giờ ${sh.code} thành ${val}`);
+          };
+          timeInp.addEventListener('change', commitTime);
+          timeInp.addEventListener('keydown', e => { if (e.key === 'Enter') timeInp.blur(); });
+
+          const descInp = card.querySelector('.shift-desc-input');
+          const commitDesc = () => {
+            const val = descInp.value.trim();
+            if (val === sh.desc) return;
+            if (!Array.isArray(state.shifts) || state.shifts.length !== 5) state.shifts = cloneDefaultShifts();
+            state.shifts[sh.idx].desc = val;
+            saveState();
+          };
+          descInp.addEventListener('change', commitDesc);
+          descInp.addEventListener('keydown', e => { if (e.key === 'Enter') descInp.blur(); });
+
           card.querySelector('.swap-btn').addEventListener('click', () => {
             openSwapModal(selectedDate, selectedPostId, sh.idx);
           });
@@ -2513,6 +2660,11 @@
         const dates = [];
         for (let i = 0; i < 7; i++) dates.push(addDays(selectedDate, i));
 
+        // Sync weekly shift header times
+        getShifts().forEach((sh, i) => {
+          const th = document.getElementById(`wkThShift${i}`);
+          if (th) th.textContent = `${sh.deep ? '🌙 ' : ''}Ca ${i + 1} (${sh.time})`;
+        });
         // Matrix body
         const mBody = document.getElementById('weekMatrixBody');
         mBody.innerHTML = dates.map(dt => {
@@ -2655,7 +2807,7 @@
         filtered.forEach((p, idx) => {
           const st = stats[p.id] || { total: 0, deep: 0, lastDate: null, lastShiftIdx: -1 };
           const lastBadge = st.lastShiftIdx >= 0
-            ? `<span class="rank-tag">${SHIFTS[st.lastShiftIdx].short} (${SHIFTS[st.lastShiftIdx].code})</span><div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${st.lastDate}</div>`
+            ? `<span class="rank-tag">${getShifts()[st.lastShiftIdx].short} (${getShifts()[st.lastShiftIdx].code})</span><div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${st.lastDate}</div>`
             : '<span style="color:#9ca3af;">Chưa gác</span>';
 
           const tr = document.createElement('tr');
@@ -2822,7 +2974,7 @@
         const histRows = st.history.slice().reverse().slice(0, 20).map(h =>
           `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #eee;font-size:12px;">
             <span><strong>${fmtVNDate(h.date)}</strong> • ${escHtml(postName(h.postId))}</span>
-            <span class="rank-tag">${SHIFTS[h.shiftIdx].code} (${SHIFTS[h.shiftIdx].short})</span>
+            <span class="rank-tag">${getShifts()[h.shiftIdx].code} (${getShifts()[h.shiftIdx].short})</span>
           </div>`
         ).join('') || '<div style="font-size:12px;color:var(--text-muted);">Chưa có lịch sử gác.</div>';
 
@@ -2833,7 +2985,7 @@
             <div style="font-size:12px;color:var(--text-muted);">Đơn vị: ${escHtml(p.squad || '-')} • Chức vụ: ${escHtml(p.role || '-')} • Tổng: <strong>${st.total} ca</strong> (${st.deep} đêm sâu)</div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px;text-align:center;">
-            ${SHIFTS.map((sh, i) => `<div style="background:#fef9c3;border-radius:6px;padding:5px 2px;font-size:11px;"><strong>${sh.code}</strong><div style="font-size:14px;font-weight:800;color:var(--red-primary);">${st.byShift[i]}</div></div>`).join('')}
+            ${getShifts().map((sh, i) => `<div style="background:#fef9c3;border-radius:6px;padding:5px 2px;font-size:11px;"><strong>${sh.code}</strong><div style="font-size:14px;font-weight:800;color:var(--red-primary);">${st.byShift[i]}</div></div>`).join('')}
           </div>
           <div style="font-size:12px;font-weight:800;color:var(--red-dark);margin-bottom:4px;">NHẬT KÝ CA GÁC GẦN NHẤT:</div>
           <div style="max-height:150px;overflow-y:auto;margin-bottom:10px;">${histRows}</div>
@@ -2882,7 +3034,7 @@
       /* ================= SWAP SOLDIER MODAL ================= */
       function openSwapModal(isoDate, postId, shiftIdx) {
         pendingSwap = { isoDate, postId, shiftIdx };
-        const sh = SHIFTS[shiftIdx];
+        const sh = getShifts()[shiftIdx];
         document.getElementById('swapModalSub').textContent = `Ngày ${fmtVNDate(isoDate)} • ${sh.code} (${sh.time})`;
         document.getElementById('swapSearchInput').value = '';
         renderSwapCandidates();
@@ -3050,7 +3202,7 @@
         const tblBorders = `<w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:color="000000"/></w:tblBorders>`;
         let rowsXml = `<w:tr>` +
           wCell(wP('VỌNG GÁC', { align: 'center', bold: true, size: 12 }), 2200, 'F3E5AB') +
-          SHIFTS.map(sh => wCell(wP(`${sh.code}\n(${sh.time})`, { align: 'center', bold: true, size: 11.5 }), 2600, sh.deep ? 'FDE68A' : 'F3E5AB')).join('') +
+          getShifts().map(sh => wCell(wP(`${sh.code}\n(${sh.time})`, { align: 'center', bold: true, size: 11.5 }), 2600, sh.deep ? 'FDE68A' : 'F3E5AB')).join('') +
           `</w:tr>`;
 
         const dayObj = state.schedules[selectedDate] || {};
@@ -3108,6 +3260,7 @@
             const res = await window.pywebview.api.export_docx(JSON.stringify({
               date: selectedDate,
               settings: state.settings,
+              shifts: getShifts(),
               posts: state.posts,
               personnel: state.personnel,
               schedule: state.schedules[selectedDate] || {},
@@ -3578,6 +3731,17 @@
         document.getElementById('btnHdrExportDocx').addEventListener('click', exportWordDocx);
         document.getElementById('btnExportDocxMain').addEventListener('click', exportWordDocx);
         document.getElementById('btnExportDocxBottom').addEventListener('click', exportWordDocx);
+
+        // Reset shift times button
+        const btnResetShiftTimes = document.getElementById('btnResetShiftTimes');
+        if (btnResetShiftTimes) {
+          btnResetShiftTimes.addEventListener('click', () => {
+            state.shifts = cloneDefaultShifts();
+            saveState();
+            renderAll();
+            showToast('Đã khôi phục 5 khung giờ gác mặc định!');
+          });
+        }
 
         // Weekly search/filter
         document.getElementById('wkSearchInput').addEventListener('input', renderWeeklyView);

@@ -246,7 +246,15 @@ class DesktopAPI:
             format_run(hdr_cells[0].paragraphs[0].add_run("VỌNG GÁC"), size=12, bold=True)
             set_cell_shading(hdr_cells[0], "F3E5AB")
 
-            for i, (code, tm) in enumerate(SHIFTS):
+            req_shifts = data.get("shifts")
+            if isinstance(req_shifts, list) and len(req_shifts) == 5:
+                shift_list = [
+                    (s.get("code") or SHIFTS[i][0], s.get("time") or SHIFTS[i][1])
+                    for i, s in enumerate(req_shifts)
+                ]
+            else:
+                shift_list = SHIFTS
+            for i, (code, tm) in enumerate(shift_list):
                 cell = hdr_cells[i + 1]
                 cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
                 format_run(cell.paragraphs[0].add_run(f"{code}\n({tm})"), size=11.5, bold=True)
