@@ -1,0 +1,70 @@
+name: Build Windows Setup.exe & Portable ZIP
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Auto-organize flattened files (if uploaded via GitHub Web UI)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path web, assets, release_out | Out-Null
+          if ((Test-Path "index.html") -and -not (Test-Path "web/index.html")) { Move-Item "index.html" "web/index.html" }
+          if ((Test-Path "logo.ico") -and -not (Test-Path "assets/logo.ico")) { Move-Item "logo.ico" "assets/logo.ico" }
+          if ((Test-Path "logo.png") -and -not (Test-Path "assets/logo.png")) { Move-Item "logo.png" "assets/logo.png" }
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build Desktop App with PyInstaller
+        shell: pwsh
+        run: pyinstaller --noconfirm --clean --windowed --name "HeThong_CatGac_TuDong" --icon "assets/logo.ico" --add-data "web;web" --add-data "assets;assets" app.py
+
+      - name: Package Portable ZIP (Giải nén & mở ngay không cần cài đặt)
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "dist/HeThong_CatGac_TuDong/*" -DestinationPath "release_out/HeThong_CatGac_TuDong_Portable.zip" -Force
+
+      - name: Build Setup.exe with Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y
+          }
+          & $iscc installer.iss
+
+      - name: Publish Release (Setup.exe & Portable.zip)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.3
+          name: "Hệ Thống Quản Lý Cắt Gác Tự Động v1.0.3"
+          body: |
+            ### Tác giả: Phạm Hữu Trần Tiến - PTM - BCHQS TP Đà Nẵng
+            - Chuẩn hóa hoàn toàn định dạng xuất/khôi phục file sao lưu JSON (tương thích 100% mẫu `Sao_Luu_Cat_Gac_*.json`, đầy đủ lịch sử canh gác, báo vắng, quân số, cấu hình đơn vị và mật khẩu tháng).
+            - Ghi file dữ liệu an toàn theo cơ chế nguyên tử (chống lỗi hỏng file `catgac_data.json`).
+            - **Mật khẩu đăng nhập mặc định**: `123456`.
+          files: |
+            release_out/Setup_HeThong_CatGac_TuDong_v1.0.0.exe
+            release_out/HeThong_CatGac_TuDong_Portable.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
