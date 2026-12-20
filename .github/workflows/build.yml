@@ -56,10 +56,10 @@ jobs:
       - name: Publish Release (Setup.exe & Portable.zip)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.7
-          name: "Hệ Thống Quản Lý Cắt Gác Tự Động v1.0.7"
+          tag_name: v1.0.8
+          name: "Hệ Thống Quản Lý Cắt Gác Tự Động v1.0.8"
           body: |
-            ### Tác giả: Tô Xuân Huy - Tiểu đoàn 97 - BTL Pháo Binh-Tên Lửa
+            ### Tác giả: Phạm Hữu Trần Tiến - PTM - BCHQS TP Đà Nẵng
             - Chuẩn hóa hoàn toàn định dạng xuất/khôi phục file sao lưu JSON (tương thích 100% mẫu `Sao_Luu_Cat_Gac_*.json`, đầy đủ lịch sử canh gác, báo vắng, quân số, cấu hình đơn vị và mật khẩu tháng).
             - Ghi file dữ liệu an toàn theo cơ chế nguyên tử (chống lỗi hỏng file `catgac_data.json`).
             - **Mật khẩu đăng nhập mặc định**: `123456`.
