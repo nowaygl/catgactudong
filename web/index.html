@@ -684,8 +684,149 @@
       background: #fdf8ef;
       border: 1px solid #efe4ce;
       border-radius: 8px;
-      padding: 10px;
-      min-height: 78px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .slot-item {
+      background: #ffffff;
+      border: 1px solid #ece3d2;
+      border-left: 3px solid #047857;
+      border-radius: 6px;
+      padding: 6px 7px;
+      position: relative;
+    }
+    .slot-item.slot-officer {
+      border-left-color: #b91c1c;
+      background: #fffaf5;
+    }
+    .slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 2px;
+    }
+    .slot-role-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+    .slot-role-badge.officer {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .slot-role-badge.enlisted {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .slot-role-badge.qncn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .slot-role-badge.any {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+    .slot-item.slot-qncn {
+      border-left-color: #d97706;
+      background: #fffdf5;
+    }
+    .slot-item.slot-any {
+      border-left-color: #4f46e5;
+      background: #fafaff;
+    }
+    .crew-config-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #e7dbc6;
+      font-size: 12px;
+    }
+    .crew-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #d6c7ae;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .crew-stepper button {
+      border: none;
+      background: #fdf6e7;
+      color: #7c2d12;
+      font-weight: 800;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .crew-stepper button:hover { background: #fde68a; }
+    .crew-stepper span {
+      padding: 0 8px;
+      font-weight: 800;
+      color: var(--red-primary);
+      font-size: 12px;
+    }
+    .slot-cfg-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fffdf7;
+      border: 1px solid #e2d5be;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #4b5563;
+    }
+    .slot-cfg-chip select {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #991b1b;
+      cursor: pointer;
+      outline: none;
+      padding: 1px 2px;
+    }
+    .slot-swap-mini {
+      border: 1px solid #e5dccb;
+      background: #fff;
+      color: #7c2d12;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .slot-swap-mini:hover {
+      background: #fef3c7;
+      border-color: #d97706;
+    }
+    .slot-name-row {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+    .slot-meta-row {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: 1px;
     }
     .soldier-top {
       display: flex;
@@ -1115,6 +1256,7 @@
         </div>
 
         <div class="posts-bar" id="guardPostsBar"></div>
+        <div class="crew-config-bar" id="crewConfigBar"></div>
       </div>
 
       <div class="rule-banner">
@@ -1122,7 +1264,7 @@
           <span class="rule-tag">QUY TẮC XOAY VÒNG 5 CA</span>
           <strong id="ruleShiftsSummary">18:00 - 22:00 • 22:00 - 00:00 • 00:00 - 02:00 • 02:00 - 04:00 • 04:00 - 06:00</strong>
           <button type="button" class="rule-reset-btn" id="btnResetShiftTimes" title="Khôi phục 5 khung giờ gác mặc định">↺ Giờ mặc định</button><br />
-          Hôm trước gác <strong id="ruleShiftExampleA">00:00 - 02:00</strong> thì hôm sau xoay tiếp <strong id="ruleShiftExampleB">02:00 - 04:00</strong>. <em>Bấm trực tiếp vào giờ trên từng thẻ Ca để chỉnh sửa tự do.</em>
+          Hôm trước gác <strong id="ruleShiftExampleA">00:00 - 02:00</strong> thì hôm sau xoay tiếp <strong id="ruleShiftExampleB">02:00 - 04:00</strong>. <strong id="ruleCrewSummary">Mỗi ca 3 đ/c: 1 SQ/QNCN + 2 HSQ-CS.</strong> <em>Bấm vào giờ trên từng thẻ Ca để sửa tự do.</em>
         </div>
         <div class="rule-actions">
           <button type="button" class="btn btn-red" id="btnGenerateDay">⚡ CẮT GÁC NGÀY (<span id="btnGenDateLbl"></span>)</button>
@@ -1796,8 +1938,66 @@
       const RANKS = [
         'Binh nhì','Binh nhất','Hạ sĩ','Trung sĩ','Thượng sĩ',
         'Thiếu úy CN','Trung úy CN','Thượng úy CN','Đại úy CN','Thiếu tá CN','Trung tá CN',
-        'Thiếu úy','Trung úy','Thượng úy','Đại úy','Thiếu tá','Trung tá','Thượng tá','Đại tá'
+        'Thiếu úy','Trung úy','Thượng úy','Đại úy','Thiếu tá','Trung tá','Thượng tá','Đại tá',
+        'Thượng tá CN','Đại tá CN'
       ];
+      const DEFAULT_SHIFT_SLOTS = ['SQ_QNCN', 'HSQ_CS', 'HSQ_CS'];
+      const SLOT_ROLE_OPTIONS = [
+        { code: 'SQ_QNCN', label: 'SQ / QNCN', short: 'SQ/QNCN', badgeCls: 'officer', itemCls: 'slot-officer' },
+        { code: 'SQ',      label: 'Chỉ SQ',    short: 'SQ',      badgeCls: 'officer', itemCls: 'slot-officer' },
+        { code: 'QNCN',    label: 'Chỉ QNCN',  short: 'QNCN',    badgeCls: 'qncn',    itemCls: 'slot-qncn' },
+        { code: 'HSQ_CS',  label: 'HSQ - CS',  short: 'HSQ-CS',  badgeCls: 'enlisted',itemCls: '' },
+        { code: 'ANY',     label: 'Tất cả',    short: 'Tất cả',  badgeCls: 'any',     itemCls: 'slot-any' }
+      ];
+      function getSlotRoleMeta(code) {
+        return SLOT_ROLE_OPTIONS.find(o => o.code === code) || SLOT_ROLE_OPTIONS[4];
+      }
+      function getShiftSlots() {
+        if (state && Array.isArray(state.shiftSlots) && state.shiftSlots.length >= 1) {
+          return state.shiftSlots;
+        }
+        return DEFAULT_SHIFT_SLOTS.slice();
+      }
+      function getRankCategory(rank) {
+        const norm = String(rank || '')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+          .toLowerCase();
+        const isQncn = /\b(cn|qncn)\b|chuyen nghiep/.test(norm);
+        const isOffRank = /\b(uy|ta)\b|thieu uy|trung uy|thuong uy|dai uy|thieu ta|trung ta|thuong ta|dai ta|si quan/.test(norm);
+        if (isQncn) return 'QNCN';
+        if (isOffRank) return 'SQ';
+        return 'HSQ_CS';
+      }
+      function isOfficerOrQNCN(rank) {
+        const cat = getRankCategory(rank);
+        return cat === 'SQ' || cat === 'QNCN';
+      }
+      function matchesSlotRole(rank, roleCode) {
+        if (!roleCode || roleCode === 'ANY') return true;
+        const cat = getRankCategory(rank);
+        if (roleCode === 'SQ_QNCN') return cat === 'SQ' || cat === 'QNCN';
+        return cat === roleCode;
+      }
+      function normalizeShiftSlot(val, targetLen = null) {
+        const len = Math.max(1, targetLen != null ? targetLen : getShiftSlots().length);
+        const out = new Array(len).fill(null);
+        if (Array.isArray(val)) {
+          for (let i = 0; i < Math.min(len, val.length); i++) out[i] = val[i] || null;
+        } else if (typeof val === 'string' && val) {
+          out[0] = val;
+        }
+        return out;
+      }
+      function summarizeCrewConfig(slots) {
+        const counts = {};
+        slots.forEach(c => {
+          const lb = getSlotRoleMeta(c).short;
+          counts[lb] = (counts[lb] || 0) + 1;
+        });
+        const detail = Object.keys(counts).map(k => `${counts[k]} ${k}`).join(' + ');
+        return `Mỗi ca ${slots.length} đ/c: ${detail}.`;
+      }
       const DEFAULT_SHIFTS = [
         { idx: 0, code: 'CA 1', time: '18:00 - 22:00', short: '18h-22h', desc: 'Ca đầu tối', deep: false },
         { idx: 1, code: 'CA 2', time: '22:00 - 00:00', short: '22h-00h', desc: 'Ca nửa đêm', deep: false },
@@ -1954,31 +2154,38 @@
       function createDefaultState() {
         const today = toIsoDate(new Date());
         const sampleRoster = [
-          { id: 's1', name: 'Nguyễn Việt Hoàng', rank: 'Thượng úy', squad: 'dbộ', role: 'TLTM', status: 'ready' },
-          { id: 's2', name: 'Nguyễn Tiến Cường', rank: 'Trung úy', squad: 'c1', role: 'LX', status: 'ready' },
-          { id: 's3', name: 'Tô Xuân Huy', rank: 'Trung úy', squad: 'dbộ', role: 'TLTS', status: 'ready' },
-          { id: 's4', name: 'Bùi Huy Hoàng', rank: 'Trung úy', squad: 'c2', role: 'bt', status: 'ready' },
-          { id: 's5', name: 'Nguyễn Doãn Thắng', rank: 'Trung úy', squad: 'dbộ', role: 'BCH', status: 'ready' },
-          { id: 's6', name: 'Trần Hữu Doanh Hảo', rank: 'Thiếu úy', squad: 'c2', role: 'bt', status: 'ready' },
-          { id: 's7', name: 'Nguyễn Anh Tuấn', rank: 'Thượng úy', squad: 'dbộ', role: 'TLTT', status: 'ready' },
-          { id: 's8', name: 'Đặng Tuấn Anh', rank: 'Thượng úy', squad: 'c2', role: 'NQ', status: 'ready' },
-          { id: 's9', name: 'Trần Thế Hiển', rank: 'Đại úy', squad: 'dbộ', role: 'NVQK', status: 'ready' },
-          { id: 's10', name: 'Hoàng Duy Sơn', rank: 'Đại úy', squad: 'c1', role: 'QKV', status: 'ready' },
-          { id: 's11', name: 'Phùng Thế Dũng', rank: 'Đại úy', squad: 'dbộ', role: 'NQ', status: 'ready' },
-          { id: 's12', name: 'Lê Văn Hạnh', rank: 'Đại úy', squad: 'c1', role: 'Cp', status: 'ready' },
-          { id: 's13', name: 'Nguyễn Đức Mạnh', rank: 'Thượng úy', squad: 'c1', role: 'NQ', status: 'ready' },
-          { id: 's14', name: 'Nguyễn Vinh Tường', rank: 'Thiếu tá', squad: 'c2', role: 'QKV', status: 'ready' },
-          { id: 's15', name: 'Lê Xuân Tuấn', rank: 'Thiếu tá', squad: 'dbộ', role: 'ctv', status: 'ready' },
-          { id: 's16', name: 'Trương Trung Hiếu', rank: 'Thiếu tá', squad: 'c1', role: 'dt', status: 'ready' },
-          { id: 's17', name: 'Hoàng Minh Quyền', rank: 'Thiếu úy', squad: 'c2', role: 'bt', status: 'ready' },
-          { id: 's18', name: 'Phạm Nhật Tân', rank: 'Trung úy', squad: 'c1', role: 'bt', status: 'ready' },
-          { id: 's19', name: 'Nguyễn Hữu Tùng', rank: 'Trung úy', squad: 'c2', role: 'NVKT', status: 'ready' },
-          { id: 's20', name: 'Trần Bật Nhất', rank: 'Đại úy', squad: 'dbộ', role: 'TLHC', status: 'ready' },
-          { id: 's21', name: 'Nguyễn Văn Phương', rank: 'Thiếu tá', squad: 'dbộ', role: 'dp', status: 'ready' },
-          { id: 's22', name: 'Lê Chí Nguyện', rank: 'Thiếu úy', squad: 'c2', role: 'bt', status: 'ready' },
-          { id: 's23', name: 'Vũ Văn Nam', rank: 'Trung úy', squad: 'c1', role: 'bt', status: 'ready' },
-          { id: 's24', name: 'Đỗ Minh Quân', rank: 'Thượng sĩ', squad: 'c1', role: 'at', status: 'ready' },
-          { id: 's25', name: 'Phạm Quốc Bảo', rank: 'Trung sĩ', squad: 'c2', role: 'CS', status: 'ready' }
+          // 12 Sĩ quan & QNCN (cấp Úy, cấp Tá)
+          { id: 's1',  name: 'Nguyễn Việt Hoàng', rank: 'Thượng úy', squad: 'dbộ', role: 'TLTM', status: 'ready' },
+          { id: 's2',  name: 'Nguyễn Tiến Cường', rank: 'Trung úy CN', squad: 'c1', role: 'LX', status: 'ready' },
+          { id: 's3',  name: 'Tô Xuân Huy', rank: 'Trung úy', squad: 'dbộ', role: 'TLTS', status: 'ready' },
+          { id: 's4',  name: 'Bùi Huy Hoàng', rank: 'Trung úy', squad: 'c2', role: 'bt', status: 'ready' },
+          { id: 's5',  name: 'Nguyễn Doãn Thắng', rank: 'Thiếu tá CN', squad: 'dbộ', role: 'BCH', status: 'ready' },
+          { id: 's6',  name: 'Trần Hữu Doanh Hảo', rank: 'Thiếu úy', squad: 'c2', role: 'bt', status: 'ready' },
+          { id: 's7',  name: 'Nguyễn Anh Tuấn', rank: 'Thượng úy CN', squad: 'dbộ', role: 'TLTT', status: 'ready' },
+          { id: 's8',  name: 'Đặng Tuấn Anh', rank: 'Đại úy', squad: 'c2', role: 'ct', status: 'ready' },
+          { id: 's9',  name: 'Trần Thế Hiển', rank: 'Thiếu úy CN', squad: 'dbộ', role: 'NVQK', status: 'ready' },
+          { id: 's10', name: 'Hoàng Duy Sơn', rank: 'Đại úy CN', squad: 'c1', role: 'QKV', status: 'ready' },
+          { id: 's11', name: 'Lê Văn Hạnh', rank: 'Thiếu tá', squad: 'c1', role: 'dp', status: 'ready' },
+          { id: 's12', name: 'Nguyễn Văn Phương', rank: 'Trung tá CN', squad: 'dbộ', role: 'NVKT', status: 'ready' },
+          // 18 Hạ sĩ quan - Chiến sĩ (Binh nhì -> Thượng sĩ)
+          { id: 's13', name: 'Đỗ Minh Quân', rank: 'Thượng sĩ', squad: 'c1', role: 'at', status: 'ready' },
+          { id: 's14', name: 'Phạm Quốc Bảo', rank: 'Trung sĩ', squad: 'c2', role: 'at', status: 'ready' },
+          { id: 's15', name: 'Lê Hoàng Nam', rank: 'Hạ sĩ', squad: 'c1', role: 'CS', status: 'ready' },
+          { id: 's16', name: 'Trần Văn Kiên', rank: 'Binh nhất', squad: 'c2', role: 'CS', status: 'ready' },
+          { id: 's17', name: 'Nguyễn Quốc Anh', rank: 'Binh nhì', squad: 'c1', role: 'CS', status: 'ready' },
+          { id: 's18', name: 'Vũ Đức Tài', rank: 'Hạ sĩ', squad: 'c2', role: 'CS', status: 'ready' },
+          { id: 's19', name: 'Hoàng Minh Đức', rank: 'Trung sĩ', squad: 'c1', role: 'at', status: 'ready' },
+          { id: 's20', name: 'Phạm Thanh Tùng', rank: 'Binh nhất', squad: 'c2', role: 'CS', status: 'ready' },
+          { id: 's21', name: 'Bùi Văn Hải', rank: 'Binh nhì', squad: 'c1', role: 'CS', status: 'ready' },
+          { id: 's22', name: 'Đinh Công Minh', rank: 'Thượng sĩ', squad: 'c2', role: 'at', status: 'ready' },
+          { id: 's23', name: 'Ngô Xuân Trường', rank: 'Hạ sĩ', squad: 'c1', role: 'CS', status: 'ready' },
+          { id: 's24', name: 'Lý Quang Huy', rank: 'Binh nhất', squad: 'c2', role: 'CS', status: 'ready' },
+          { id: 's25', name: 'Trịnh Văn Lộc', rank: 'Binh nhì', squad: 'c1', role: 'CS', status: 'ready' },
+          { id: 's26', name: 'Phan Hữu Nghĩa', rank: 'Trung sĩ', squad: 'c2', role: 'CS', status: 'ready' },
+          { id: 's27', name: 'Đoàn Gia Bảo', rank: 'Hạ sĩ', squad: 'c1', role: 'CS', status: 'ready' },
+          { id: 's28', name: 'Tạ Văn Sơn', rank: 'Binh nhất', squad: 'c2', role: 'CS', status: 'ready' },
+          { id: 's29', name: 'Dương Minh Hiếu', rank: 'Binh nhì', squad: 'c1', role: 'CS', status: 'ready' },
+          { id: 's30', name: 'Võ Thành Đạt', rank: 'Hạ sĩ', squad: 'c2', role: 'CS', status: 'ready' }
         ];
 
         const st = {
@@ -1998,6 +2205,7 @@
             cmdName: 'Thiếu tá Trần Mạnh Cường'
           },
           shifts: cloneDefaultShifts(),
+          shiftSlots: DEFAULT_SHIFT_SLOTS.slice(),
           posts: [
             { id: 'p1', name: 'VỌNG CAO KHO ĐẠN' }
           ],
@@ -2068,7 +2276,7 @@
           id: p.id || `post_${idx + 1}`,
           name: p.name || `VỌNG GÁC ${idx + 1}`,
           code: p.code || `VG${idx + 1}`,
-          requiredPerShift: p.requiredPerShift || 1,
+          requiredPerShift: getShiftSlots().length,
           locationDescription: p.locationDescription || ''
         }));
 
@@ -2097,22 +2305,27 @@
           const assignments = [];
           Object.keys(dayMap).forEach(postId => {
             const arr = dayMap[postId] || [];
-            arr.forEach((sid, sIdx) => {
-              if (!sid) return;
-              const p = personnelMap[sid];
-              const item = {
-                shiftId: `shift_${sIdx + 1}`,
-                shiftIndex: sIdx,
-                postId: postId,
-                soldierId: sid,
-                soldierName: p ? p.name : '',
-                soldierRank: p ? p.rank : '',
-                soldierSquad: p ? p.squad : '',
-                soldierPosition: p ? (p.role || '') : '',
-                passcodeHint: pwHint
-              };
-              if (sIdx === 2 || sIdx === 3) item.notes = 'Ca đêm trọng điểm';
-              assignments.push(item);
+            arr.forEach((slotVal, sIdx) => {
+              const slotArr = normalizeShiftSlot(slotVal);
+              slotArr.forEach((sid, slotIdx) => {
+                if (!sid) return;
+                const p = personnelMap[sid];
+                const item = {
+                  shiftId: `shift_${sIdx + 1}`,
+                  shiftIndex: sIdx,
+                  slotIndex: slotIdx,
+                  slotRole: getSlotRoleMeta(getShiftSlots()[slotIdx]).short,
+                  postId: postId,
+                  soldierId: sid,
+                  soldierName: p ? p.name : '',
+                  soldierRank: p ? p.rank : '',
+                  soldierSquad: p ? p.squad : '',
+                  soldierPosition: p ? (p.role || '') : '',
+                  passcodeHint: pwHint
+                };
+                if (sIdx === 2 || sIdx === 3) item.notes = 'Ca đêm trọng điểm';
+                assignments.push(item);
+              });
             });
           });
           schedulesOut.push({
@@ -2158,6 +2371,7 @@
             inspectorTitle: s.dutyTitle || '',
             inspectorName: s.dutyName || '',
             shifts: shiftsOut,
+            shiftSlots: getShiftSlots(),
             posts: postsOut
           },
           passwords: state.passwords || {},
@@ -2208,6 +2422,9 @@
                   };
                 })
               : cloneDefaultShifts(),
+            shiftSlots: (Array.isArray(uc.shiftSlots) && uc.shiftSlots.length >= 1)
+              ? uc.shiftSlots.slice(0, 10)
+              : DEFAULT_SHIFT_SLOTS.slice(),
             posts: (Array.isArray(uc.posts) && uc.posts.length)
               ? uc.posts.map((p, idx) => ({
                   id: p.id || `post_${idx + 1}`,
@@ -2243,12 +2460,24 @@
                   next.posts.push({ id: pid, name: `VỌNG GÁC ${next.posts.length + 1}`, code: `VG${next.posts.length + 1}`, requiredPerShift: 1, locationDescription: '' });
                   postIds.add(pid);
                 }
-                if (!next.schedules[dt][pid]) next.schedules[dt][pid] = [null, null, null, null, null];
+                const targetSlotLen = next.shiftSlots.length;
+                if (!next.schedules[dt][pid]) {
+                  next.schedules[dt][pid] = Array.from({ length: 5 }, () => new Array(targetSlotLen).fill(null));
+                }
                 const idx = typeof a.shiftIndex === 'number'
                   ? a.shiftIndex
                   : (parseInt(String(a.shiftId || '').replace(/\D/g, ''), 10) - 1);
                 if (idx >= 0 && idx < 5) {
-                  next.schedules[dt][pid][idx] = a.soldierId;
+                  const neededLen = Math.max(targetSlotLen, (typeof a.slotIndex === 'number' ? a.slotIndex + 1 : targetSlotLen));
+                  const slotArr = normalizeShiftSlot(next.schedules[dt][pid][idx], neededLen);
+                  if (typeof a.slotIndex === 'number' && a.slotIndex >= 0) {
+                    slotArr[a.slotIndex] = a.soldierId;
+                  } else {
+                    const emptyIdx = slotArr.findIndex((v, si) => !v && matchesSlotRole(a.soldierRank || '', next.shiftSlots[si] || 'ANY'));
+                    const fallbackIdx = emptyIdx >= 0 ? emptyIdx : slotArr.findIndex(v => !v);
+                    if (fallbackIdx >= 0) slotArr[fallbackIdx] = a.soldierId;
+                  }
+                  next.schedules[dt][pid][idx] = slotArr;
                 }
               });
               if (sc.challengePassword && !next.passwords[dt]) {
@@ -2376,17 +2605,19 @@
           const dayMap = state.schedules[dt] || {};
           Object.keys(dayMap).forEach(postId => {
             const arr = dayMap[postId] || [];
-            arr.forEach((sid, sIdx) => {
-              if (!sid || !stats[sid]) return;
-              const st = stats[sid];
-              st.total++;
-              if (sIdx === 2 || sIdx === 3) st.deep++;
-              st.byShift[sIdx]++;
-              if (!st.lastDate || dt >= st.lastDate) {
-                st.lastDate = dt;
-                st.lastShiftIdx = sIdx;
-              }
-              st.history.push({ date: dt, shiftIdx: sIdx, postId });
+            arr.forEach((slotVal, sIdx) => {
+              (Array.isArray(slotVal) ? slotVal : [slotVal]).forEach(sid => {
+                if (!sid || !stats[sid]) return;
+                const st = stats[sid];
+                st.total++;
+                if (sIdx === 2 || sIdx === 3) st.deep++;
+                st.byShift[sIdx]++;
+                if (!st.lastDate || dt >= st.lastDate) {
+                  st.lastDate = dt;
+                  st.lastShiftIdx = sIdx;
+                }
+                st.history.push({ date: dt, shiftIdx: sIdx, postId });
+              });
             });
           });
         });
@@ -2396,56 +2627,70 @@
       function generateScheduleForDate(isoDate, silent = false) {
         const absMap = state.absences[isoDate] || {};
         const eligible = state.personnel.filter(p => p.status !== 'paused' && !absMap[p.id]);
-        const needed = state.posts.length * 5;
-        if (eligible.length < 5) {
-          if (!silent) showToast('Cần ít nhất 5 quân nhân sẵn sàng (không vắng) để cắt gác!', 'error');
+        if (!eligible.length) {
+          if (!silent) showToast('Chưa có quân nhân sẵn sàng (không vắng) để cắt gác!', 'error');
           return false;
         }
+        const slotRoles = getShiftSlots();
         const stats = computeSoldierStats(isoDate);
         const usedToday = new Set();
         if (!state.schedules[isoDate]) state.schedules[isoDate] = {};
 
+        const pickBest = (roleCode, sIdx) => {
+          const pool = eligible.filter(p => !usedToday.has(p.id) && matchesSlotRole(p.rank, roleCode));
+          if (!pool.length) return null;
+          pool.sort((a, b) => {
+            const sa = stats[a.id];
+            const sb = stats[b.id];
+            if (sa.total !== sb.total) return sa.total - sb.total;
+            if (sIdx === 2 || sIdx === 3) {
+              if (sa.deep !== sb.deep) return sa.deep - sb.deep;
+            }
+            const aMatch = (sa.lastShiftIdx >= 0 && ((sa.lastShiftIdx + 1) % 5 === sIdx)) ? 0 : 1;
+            const bMatch = (sb.lastShiftIdx >= 0 && ((sb.lastShiftIdx + 1) % 5 === sIdx)) ? 0 : 1;
+            if (aMatch !== bMatch) return aMatch - bMatch;
+            const da = sa.lastDate || '0000-00-00';
+            const db = sb.lastDate || '0000-00-00';
+            if (da !== db) return da < db ? -1 : 1;
+            return a.name.localeCompare(b.name, 'vi');
+          });
+          const chosen = pool[0];
+          usedToday.add(chosen.id);
+          stats[chosen.id].total++;
+          if (sIdx === 2 || sIdx === 3) stats[chosen.id].deep++;
+          return chosen.id;
+        };
+
+        const missingByRole = {};
+        let totalMissing = 0;
         state.posts.forEach(post => {
-          const shiftsAssigned = new Array(5).fill(null);
-          // For each shift 0..4, pick the best candidate:
-          // 1) Not yet assigned today
-          // 2) Lowest total shifts (fairness & automatic make-up for returning absentees!)
-          // 3) Matches ideal next shift rotation ((lastShiftIdx + 1) % 5 === sIdx)
-          // 4) Lowest deep-night shifts when sIdx is 2 or 3
-          // 5) Longest rest since lastDate
+          const shiftsAssigned = [];
           for (let sIdx = 0; sIdx < 5; sIdx++) {
-            const pool = eligible.filter(p => !usedToday.has(p.id));
-            if (!pool.length) break;
-            pool.sort((a, b) => {
-              const sa = stats[a.id];
-              const sb = stats[b.id];
-              // Priority 1: total shifts ascending (ensures returning absent soldiers catch up immediately)
-              if (sa.total !== sb.total) return sa.total - sb.total;
-              // Priority 2: deep night fairness for Ca 3 & Ca 4
-              if (sIdx === 2 || sIdx === 3) {
-                if (sa.deep !== sb.deep) return sa.deep - sb.deep;
+            const rowSlots = [];
+            for (let slotIdx = 0; slotIdx < slotRoles.length; slotIdx++) {
+              const rc = slotRoles[slotIdx];
+              const chosenId = pickBest(rc, sIdx);
+              if (!chosenId) {
+                const lbl = getSlotRoleMeta(rc).short;
+                missingByRole[lbl] = (missingByRole[lbl] || 0) + 1;
+                totalMissing++;
               }
-              // Priority 3: exact rotation match (lastShift + 1) % 5 === sIdx
-              const aMatch = (sa.lastShiftIdx >= 0 && ((sa.lastShiftIdx + 1) % 5 === sIdx)) ? 0 : 1;
-              const bMatch = (sb.lastShiftIdx >= 0 && ((sb.lastShiftIdx + 1) % 5 === sIdx)) ? 0 : 1;
-              if (aMatch !== bMatch) return aMatch - bMatch;
-              // Priority 4: longest rest (oldest lastDate first)
-              const da = sa.lastDate || '0000-00-00';
-              const db = sb.lastDate || '0000-00-00';
-              if (da !== db) return da < db ? -1 : 1;
-              return a.name.localeCompare(b.name, 'vi');
-            });
-            const chosen = pool[0];
-            shiftsAssigned[sIdx] = chosen.id;
-            usedToday.add(chosen.id);
-            stats[chosen.id].total++;
-            if (sIdx === 2 || sIdx === 3) stats[chosen.id].deep++;
+              rowSlots.push(chosenId);
+            }
+            shiftsAssigned.push(rowSlots);
           }
           state.schedules[isoDate][post.id] = shiftsAssigned;
         });
 
         saveState();
-        if (!silent) showToast(`Đã cắt gác tự động ngày ${fmtVNDate(isoDate)}!`);
+        if (!silent) {
+          if (totalMissing > 0) {
+            const missText = Object.keys(missingByRole).map(k => `${missingByRole[k]} ${k}`).join(', ');
+            showToast(`Đã cắt gác ngày ${fmtVNDate(isoDate)} nhưng thiếu quân số: ${missText}.`, 'error');
+          } else {
+            showToast(`Đã cắt gác tự động ngày ${fmtVNDate(isoDate)} (${summarizeCrewConfig(slotRoles)})`);
+          }
+        }
         return true;
       }
 
@@ -2567,11 +2812,76 @@
         }
       }
 
+      function renderCrewConfigBar(slotRoles) {
+        const bar = document.getElementById('crewConfigBar');
+        if (!bar) return;
+        const chipsHtml = slotRoles.map((rc, idx) => `
+          <span class="slot-cfg-chip">
+            VT ${idx + 1}:
+            <select data-slot-cfg="${idx}" title="Chọn đối tượng gác cho vị trí ${idx + 1}">
+              ${SLOT_ROLE_OPTIONS.map(o => `<option value="${o.code}" ${o.code === rc ? 'selected' : ''}>${o.label}</option>`).join('')}
+            </select>
+          </span>
+        `).join('');
+
+        bar.innerHTML = `
+          <span style="font-weight:800;color:#7f1d1d;">👥 CƠ CẤU MỖI CA:</span>
+          <span class="crew-stepper">
+            <button type="button" id="btnCrewDec" title="Giảm số người/ca">−</button>
+            <span>${slotRoles.length} người/ca</span>
+            <button type="button" id="btnCrewInc" title="Tăng số người/ca">+</button>
+          </span>
+          ${chipsHtml}
+          <button type="button" class="rule-reset-btn" id="btnCrewReset" title="Đặt lại mặc định 3 người (1 SQ/QNCN + 2 HSQ-CS)">↺ Mặc định</button>
+        `;
+
+        bar.querySelector('#btnCrewDec').addEventListener('click', () => {
+          const cur = getShiftSlots().slice();
+          if (cur.length <= 1) return;
+          cur.pop();
+          state.shiftSlots = cur;
+          saveState();
+          renderAll();
+          showToast(`Đã chỉnh còn ${cur.length} người/ca — bấm "Cắt gác ngày" để xếp lại!`);
+        });
+        bar.querySelector('#btnCrewInc').addEventListener('click', () => {
+          const cur = getShiftSlots().slice();
+          if (cur.length >= 10) { showToast('Tối đa 10 người mỗi ca gác!', 'error'); return; }
+          cur.push('HSQ_CS');
+          state.shiftSlots = cur;
+          saveState();
+          renderAll();
+          showToast(`Đã tăng lên ${cur.length} người/ca — chọn thành phần và bấm "Cắt gác ngày"!`);
+        });
+        bar.querySelector('#btnCrewReset').addEventListener('click', () => {
+          state.shiftSlots = DEFAULT_SHIFT_SLOTS.slice();
+          saveState();
+          renderAll();
+          showToast('Đã khôi phục cơ cấu mặc định (3 đ/c: 1 SQ/QNCN + 2 HSQ-CS)!');
+        });
+        bar.querySelectorAll('select[data-slot-cfg]').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const idx = parseInt(sel.dataset.slotCfg, 10);
+            const cur = getShiftSlots().slice();
+            cur[idx] = sel.value;
+            state.shiftSlots = cur;
+            saveState();
+            renderAll();
+            showToast(`Đã đổi Vị trí ${idx + 1} sang ${getSlotRoleMeta(sel.value).label}!`);
+          });
+        });
+      }
+
       function renderDailyShifts() {
         const grid = document.getElementById('shiftsGrid');
         const dayObj = state.schedules[selectedDate] || {};
         const assigned = dayObj[selectedPostId] || [null, null, null, null, null];
         const prevStats = computeSoldierStats(selectedDate);
+
+        const slotRoles = getShiftSlots();
+        renderCrewConfigBar(slotRoles);
+        const crewSumEl = document.getElementById('ruleCrewSummary');
+        if (crewSumEl) crewSumEl.textContent = summarizeCrewConfig(slotRoles);
 
         const curShifts = getShifts();
         const ruleSum = document.getElementById('ruleShiftsSummary');
@@ -2583,40 +2893,53 @@
 
         grid.innerHTML = '';
         curShifts.forEach(sh => {
-          const sid = assigned[sh.idx];
-          const sol = state.personnel.find(p => p.id === sid);
+          const slotArr = normalizeShiftSlot(assigned[sh.idx], slotRoles.length);
           const card = document.createElement('div');
           card.className = `shift-card ${sh.deep ? 'deep-night' : ''}`;
 
-          let soldierHtml = `<div style="color:var(--text-muted);font-size:12.5px;padding:12px 0;text-align:center;">Chưa phân công</div>`;
-          let rotHtml = `↻ Bấm "Cắt gác ngày" để phân công tự động`;
-          if (sol) {
+          const slotsHtml = slotArr.map((sid, slotIdx) => {
+            const sol = state.personnel.find(p => p.id === sid);
+            const rMeta = getSlotRoleMeta(slotRoles[slotIdx] || 'ANY');
+            const roleLabel = `${slotIdx + 1}. ${rMeta.short}`;
+            if (!sol) {
+              return `
+                <div class="slot-item ${rMeta.itemCls}">
+                  <div class="slot-head">
+                    <span class="slot-role-badge ${rMeta.badgeCls}">${roleLabel}</span>
+                    <button type="button" class="slot-swap-mini" data-slot="${slotIdx}">✎ Chọn</button>
+                  </div>
+                  <div style="color:var(--text-muted);font-size:11px;font-style:italic;padding:2px 0;">Chưa phân công</div>
+                </div>
+              `;
+            }
             const pst = prevStats[sol.id];
-            const prevShiftTxt = (pst && pst.lastShiftIdx >= 0 && curShifts[pst.lastShiftIdx]) ? curShifts[pst.lastShiftIdx].time : 'Chưa có';
-            soldierHtml = `
-              <div class="soldier-top">
-                <span class="rank-tag">${escHtml(sol.rank)}</span>
-                <span class="squad-tag">${escHtml(sol.squad || '-')}</span>
+            const prevShort = (pst && pst.lastShiftIdx >= 0 && curShifts[pst.lastShiftIdx]) ? curShifts[pst.lastShiftIdx].short : 'Mới';
+            return `
+              <div class="slot-item ${rMeta.itemCls}">
+                <div class="slot-head">
+                  <span class="slot-role-badge ${rMeta.badgeCls}">${roleLabel}</span>
+                  <button type="button" class="slot-swap-mini" data-slot="${slotIdx}">✎ Đổi</button>
+                </div>
+                <div class="slot-name-row">${escHtml(sol.name)}</div>
+                <div class="slot-meta-row">
+                  <span><strong>${escHtml(sol.rank)}</strong> • ${escHtml(sol.squad || '-')}</span>
+                  <span>↻ ${escHtml(prevShort)}</span>
+                </div>
               </div>
-              <div class="soldier-name">${escHtml(sol.name)}</div>
-              <div class="soldier-role">${escHtml(sol.role || 'Chiến sĩ')}</div>
             `;
-            rotHtml = `↻ Trước: ${escHtml(prevShiftTxt)} → Nay: <strong>${escHtml(sh.time)}</strong>`;
-          }
+          }).join('');
 
           card.innerHTML = `
             <div class="shift-head">
               <span class="ca-badge">${sh.code}</span>
-              ${sh.deep ? '<span class="deep-badge">🌙 ĐÊM SÂU</span>' : ''}
+              ${sh.deep ? '<span class="deep-badge">🌙 ĐÊM SÂU</span>' : `<span style="font-size:10px;font-weight:700;color:#6b7280;">${slotRoles.length} đ/c</span>`}
             </div>
             <div class="shift-time">
               <span>🕒</span>
               <input type="text" class="shift-time-input" value="${escHtml(sh.time)}" aria-label="Thời gian ${sh.code}" title="Bấm để chỉnh sửa tự do thời gian gác" />
             </div>
             <input type="text" class="shift-desc-input" value="${escHtml(sh.desc)}" aria-label="Mô tả ${sh.code}" title="Bấm để chỉnh sửa ghi chú ca gác" />
-            <div class="soldier-box">${soldierHtml}</div>
-            <div class="rotation-note">${rotHtml}</div>
-            <button type="button" class="swap-btn">✎ ĐỔI QUÂN NHÂN</button>
+            <div class="soldier-box">${slotsHtml}</div>
           `;
 
           const timeInp = card.querySelector('.shift-time-input');
@@ -2645,8 +2968,10 @@
           descInp.addEventListener('change', commitDesc);
           descInp.addEventListener('keydown', e => { if (e.key === 'Enter') descInp.blur(); });
 
-          card.querySelector('.swap-btn').addEventListener('click', () => {
-            openSwapModal(selectedDate, selectedPostId, sh.idx);
+          card.querySelectorAll('.slot-swap-mini').forEach(btn => {
+            btn.addEventListener('click', () => {
+              openSwapModal(selectedDate, selectedPostId, sh.idx, parseInt(btn.dataset.slot, 10));
+            });
           });
           grid.appendChild(card);
         });
@@ -2670,9 +2995,15 @@
         mBody.innerHTML = dates.map(dt => {
           const arr = (state.schedules[dt] && state.schedules[dt][selectedPostId]) || [null,null,null,null,null];
           const pw = state.passwords[dt] || { challenge: '', response: '' };
-          const cells = arr.map(sid => {
-            const p = state.personnel.find(x => x.id === sid);
-            return p ? `<strong>${escHtml(p.name)}</strong><br><span style="font-size:11px;color:var(--text-muted);">${escHtml(p.rank)} • ${escHtml(p.squad)}</span>` : '<span style="color:#9ca3af;">—</span>';
+          const cells = arr.map(slotVal => {
+            const slots = normalizeShiftSlot(slotVal);
+            const lines = slots.map((sid, idx) => {
+              const p = state.personnel.find(x => x.id === sid);
+              if (!p) return `<div style="color:#9ca3af;font-size:10.5px;">${idx + 1}. —</div>`;
+              const tag = idx === 0 ? '★ ' : '';
+              return `<div style="font-size:11px;line-height:1.3;${idx === 0 ? 'color:#991b1b;font-weight:700;' : ''}">${tag}${escHtml(p.rank)} ${escHtml(p.name)}</div>`;
+            }).join('');
+            return lines || '<span style="color:#9ca3af;">—</span>';
           });
           return `<tr>
             <td><strong>${fmtVNDate(dt)}</strong><br><span style="font-size:11px;color:var(--text-muted);">${getVNWeekday(dt)}</span></td>
@@ -2698,12 +3029,14 @@
           Object.keys(absMap).forEach(sid => { if (perSol[sid]) perSol[sid].absDays++; });
           const dayObj = state.schedules[dt] || {};
           Object.keys(dayObj).forEach(pid => {
-            (dayObj[pid] || []).forEach((sid, sIdx) => {
-              if (!sid || !perSol[sid]) return;
-              perSol[sid].ca[sIdx]++;
-              perSol[sid].total++;
-              totalWeekTurns++;
-              if (sIdx === 2 || sIdx === 3) { perSol[sid].deep++; totalWeekDeep++; }
+            (dayObj[pid] || []).forEach((slotVal, sIdx) => {
+              normalizeShiftSlot(slotVal).forEach(sid => {
+                if (!sid || !perSol[sid]) return;
+                perSol[sid].ca[sIdx]++;
+                perSol[sid].total++;
+                totalWeekTurns++;
+                if (sIdx === 2 || sIdx === 3) { perSol[sid].deep++; totalWeekDeep++; }
+              });
             });
           });
         });
@@ -3032,10 +3365,12 @@
       }
 
       /* ================= SWAP SOLDIER MODAL ================= */
-      function openSwapModal(isoDate, postId, shiftIdx) {
-        pendingSwap = { isoDate, postId, shiftIdx };
+      function openSwapModal(isoDate, postId, shiftIdx, slotIdx = 0) {
+        pendingSwap = { isoDate, postId, shiftIdx, slotIdx };
         const sh = getShifts()[shiftIdx];
-        document.getElementById('swapModalSub').textContent = `Ngày ${fmtVNDate(isoDate)} • ${sh.code} (${sh.time})`;
+        const roleCode = getShiftSlots()[slotIdx] || 'ANY';
+        const slotDesc = `Vị trí ${slotIdx + 1}: ${getSlotRoleMeta(roleCode).label}`;
+        document.getElementById('swapModalSub').textContent = `Ngày ${fmtVNDate(isoDate)} • ${sh.code} (${sh.time}) • ${slotDesc}`;
         document.getElementById('swapSearchInput').value = '';
         renderSwapCandidates();
         openModal('modalSwapSoldier');
@@ -3047,15 +3382,26 @@
         const absMap = state.absences[pendingSwap.isoDate] || {};
         const stats = computeSoldierStats();
         const list = document.getElementById('swapCandidateList');
-        const cands = state.personnel.filter(p => !q || `${p.name} ${p.rank} ${p.squad}`.toLowerCase().includes(q));
+        const targetRole = getShiftSlots()[pendingSwap.slotIdx] || 'ANY';
+        const cands = state.personnel
+          .filter(p => !q || `${p.name} ${p.rank} ${p.squad}`.toLowerCase().includes(q))
+          .sort((a, b) => {
+            const am = matchesSlotRole(a.rank, targetRole) ? 0 : 1;
+            const bm = matchesSlotRole(b.rank, targetRole) ? 0 : 1;
+            if (am !== bm) return am - bm;
+            return (stats[a.id]?.total || 0) - (stats[b.id]?.total || 0);
+          });
         list.innerHTML = '';
         cands.forEach(p => {
           const isAbs = !!absMap[p.id];
+          const cat = getRankCategory(p.rank);
+          const catMeta = getSlotRoleMeta(cat);
+          const groupBadge = `<span class="slot-role-badge ${catMeta.badgeCls}" style="margin-right:4px;">${catMeta.short}</span>`;
           const row = document.createElement('div');
           row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid #f1e9dc;cursor:pointer;';
           row.innerHTML = `
             <div>
-              <span class="rank-tag">${escHtml(p.rank)}</span> <strong>${escHtml(p.name)}</strong>
+              ${groupBadge}<span class="rank-tag">${escHtml(p.rank)}</span> <strong>${escHtml(p.name)}</strong>
               <span style="font-size:11.5px;color:var(--text-muted);">(${escHtml(p.squad || '-')}) • ${stats[p.id]?.total || 0} ca</span>
               ${isAbs ? `<span style="color:var(--danger);font-size:11px;font-weight:700;"> [Vắng: ${escHtml(absMap[p.id])}]</span>` : ''}
             </div>
@@ -3064,13 +3410,15 @@
           row.querySelector('button').addEventListener('click', () => {
             if (!state.schedules[pendingSwap.isoDate]) state.schedules[pendingSwap.isoDate] = {};
             if (!state.schedules[pendingSwap.isoDate][pendingSwap.postId]) {
-              state.schedules[pendingSwap.isoDate][pendingSwap.postId] = [null,null,null,null,null];
+              state.schedules[pendingSwap.isoDate][pendingSwap.postId] = Array.from({ length: 5 }, () => new Array(getShiftSlots().length).fill(null));
             }
-            state.schedules[pendingSwap.isoDate][pendingSwap.postId][pendingSwap.shiftIdx] = p.id;
+            const curSlot = normalizeShiftSlot(state.schedules[pendingSwap.isoDate][pendingSwap.postId][pendingSwap.shiftIdx]);
+            curSlot[pendingSwap.slotIdx] = p.id;
+            state.schedules[pendingSwap.isoDate][pendingSwap.postId][pendingSwap.shiftIdx] = curSlot;
             saveState();
             closeModal('modalSwapSoldier');
             renderAll();
-            showToast(`Đã đổi sang ${p.rank} ${p.name}!`);
+            showToast(`Đã đổi vị trí ${pendingSwap.slotIdx + 1} sang ${p.rank} ${p.name}!`);
           });
           list.appendChild(row);
         });
@@ -3210,12 +3558,14 @@
           const arr = dayObj[post.id] || [null,null,null,null,null];
           rowsXml += `<w:tr>` +
             wCell(wP(`VG ${idx+1}: ${post.name}`, { align: 'center', bold: true, size: 12 }), 2200) +
-            arr.map(sid => {
-              const p = state.personnel.find(x => x.id === sid);
-              const content = p
-                ? wP(`${p.rank} ${p.name}`, { align: 'center', bold: true, size: 12, after: 20 }) + wP(`${p.squad || ''} - ${p.role || ''}`, { align: 'center', italic: true, size: 11, after: 0 })
-                : wP('—', { align: 'center', size: 12 });
-              return wCell(content, 2600);
+            arr.map(slotVal => {
+              const slots = normalizeShiftSlot(slotVal);
+              const parts = slots.map((sid, idx) => {
+                const p = state.personnel.find(x => x.id === sid);
+                if (!p) return wP(`${idx + 1}. —`, { align: 'left', size: 10.5, after: 20 });
+                return wP(`${idx + 1}. ${p.rank} ${p.name}`, { align: 'left', bold: idx === 0, size: 10.5, after: 20 });
+              }).join('');
+              return wCell(parts || wP('—', { align: 'center', size: 11 }), 2600);
             }).join('') +
             `</w:tr>`;
         });
