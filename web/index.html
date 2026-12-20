@@ -1147,6 +1147,185 @@
     .toast.success { border-left-color: #22c55e; }
     .toast.error { border-left-color: #ef4444; }
 
+    /* Stats Modal Upgraded Layout */
+    #modalStats .modal-lg { max-width: 1020px; width: 96%; }
+    #modalStats .modal-body { background: #fdfbf7; padding: 14px 18px; }
+    .st-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .st-kpi-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .st-kpi-card.red { border-color: #fca5a5; }
+    .st-kpi-card.green { border-color: #6ee7b7; }
+    .st-kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    .st-kpi-card.red .st-kpi-label { color: #b91c1c; }
+    .st-kpi-card.green .st-kpi-label { color: #047857; }
+    .st-kpi-val {
+      font-size: 26px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+    .st-kpi-val small {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #64748b;
+      margin-left: 3px;
+    }
+    .st-kpi-card.red .st-kpi-val { color: #dc2626; }
+    .st-kpi-card.green .st-kpi-val { color: #059669; }
+    .st-kpi-sub {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 3px;
+    }
+    .st-kpi-card.blue .st-kpi-sub { color: #047857; font-weight: 700; }
+    .st-filter-card {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #ffffff;
+      border: 1px solid #e5dccb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .st-split {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .st-kpi-grid { grid-template-columns: 1fr; }
+      .st-split { grid-template-columns: 1fr; }
+    }
+    .st-table-panel {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .st-table-banner {
+      background: linear-gradient(90deg, #991b1b, #b91c1c);
+      color: #ffffff;
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .st-table-banner span.hint {
+      color: #fde047;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .st-table-scroll {
+      max-height: 440px;
+      overflow-y: auto;
+    }
+    .st-table-scroll table { width: 100%; border-collapse: collapse; }
+    .st-table-scroll thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 800;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 8px 8px;
+    }
+    .st-table-scroll tbody td {
+      padding: 8px 8px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 12.5px;
+    }
+    .st-table-scroll tbody tr:hover { background: #fffbeb; }
+    .st-table-scroll tbody tr.st-row-active {
+      background: #fef9c3 !important;
+      outline: 2px solid #b91c1c;
+      outline-offset: -2px;
+    }
+    .st-detail-card {
+      background: #fffdf7;
+      border: 1.5px solid #e7c98b;
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 440px;
+    }
+    .st-soldier-hero {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .st-section-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 8px 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .st-section-lbl.absent { color: #b91c1c; }
+    .st-shift-log-list {
+      max-height: 185px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .st-shift-log-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .st-abs-log-list {
+      max-height: 115px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .st-abs-log-item {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 7px;
+      padding: 6px 10px;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #b91c1c;
+    }
+
     .dropzone {
       border: 2px dashed #eab308;
       border-radius: 10px;
@@ -1261,9 +1440,11 @@
 
       <div class="rule-banner">
         <div class="rule-text">
-          <span class="rule-tag">QUY TẮC XOAY VÒNG 5 CA</span>
+          <span class="rule-tag" id="ruleShiftCountTag">QUY TẮC XOAY VÒNG 5 CA</span>
           <strong id="ruleShiftsSummary">18:00 - 22:00 • 22:00 - 00:00 • 00:00 - 02:00 • 02:00 - 04:00 • 04:00 - 06:00</strong>
-          <button type="button" class="rule-reset-btn" id="btnResetShiftTimes" title="Khôi phục 5 khung giờ gác mặc định">↺ Giờ mặc định</button><br />
+          <button type="button" class="rule-reset-btn" id="btnRemoveShift" title="Giảm bớt 1 ca gác">− Bớt ca</button>
+          <button type="button" class="rule-reset-btn" id="btnAddShift" title="Thêm 1 ca gác mới">+ Thêm ca</button>
+          <button type="button" class="rule-reset-btn" id="btnResetShiftTimes" title="Khôi phục 5 ca gác & giờ mặc định">↺ Mặc định 5 ca</button><br />
           Hôm trước gác <strong id="ruleShiftExampleA">00:00 - 02:00</strong> thì hôm sau xoay tiếp <strong id="ruleShiftExampleB">02:00 - 04:00</strong>. <strong id="ruleCrewSummary">Mỗi ca 3 đ/c: 1 SQ/QNCN + 2 HSQ-CS.</strong> <em>Bấm vào giờ trên từng thẻ Ca để sửa tự do.</em>
         </div>
         <div class="rule-actions">
@@ -1303,13 +1484,9 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
+                <tr id="weekMatrixHeadRow">
                   <th>Ngày / Thứ</th>
-                  <th id="wkThShift0">Ca 1 (18:00 - 22:00)</th>
-                  <th id="wkThShift1">Ca 2 (22:00 - 00:00)</th>
-                  <th id="wkThShift2">🌙 Ca 3 (00:00 - 02:00)</th>
-                  <th id="wkThShift3">🌙 Ca 4 (02:00 - 04:00)</th>
-                  <th id="wkThShift4">Ca 5 (04:00 - 06:00)</th>
+                  <th>Ca 1 (18:00 - 22:00)</th>
                   <th>Mật khẩu Hỏi - Đáp</th>
                 </tr>
               </thead>
@@ -1337,16 +1514,11 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
+                <tr id="weekStatsHeadRow">
                   <th class="num">STT</th>
                   <th>Họ và tên</th>
                   <th>Cấp bậc</th>
                   <th>Tiểu đội</th>
-                  <th class="num">Ca 1 (18-22h)</th>
-                  <th class="num">Ca 2 (22-00h)</th>
-                  <th class="num">🌙 Ca 3 (00-02h)</th>
-                  <th class="num">🌙 Ca 4 (02-04h)</th>
-                  <th class="num">Ca 5 (04-06h)</th>
                   <th class="num">Ca Đêm Sâu</th>
                   <th class="num">Tổng Số Ca</th>
                   <th class="num">Vắng Tuần Này</th>
@@ -1391,6 +1563,7 @@
             <span class="status-pill" style="background:#fee2e2;color:#b91c1c;" id="attAbsentBadge">✕ Vắng: 0 đ/c</span>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <input type="text" class="input-ctrl" id="attSearchInput" placeholder="🔍 Tìm tên, cấp bậc, đơn vị..." style="min-width:220px;" />
             <select class="select-ctrl" id="attSquadFilter"></select>
             <button type="button" class="btn btn-sm btn-ghost" id="btnClearAbsences">Xóa báo vắng</button>
             <button type="button" class="btn btn-sm btn-red" id="btnGoScheduleFromAtt">↻ Xem Lịch Gác</button>
@@ -1693,53 +1866,64 @@
       <div class="modal-head">
         <div>
           <h3>📊 THỐNG KÊ CÔNG BẰNG &amp; NHẬT KÝ CA GÁC QUÂN NHÂN</h3>
-          <p>Bấm vào từng đồng chí để xem nhật ký ngày gác, khung giờ gác và lịch sử báo vắng</p>
+          <p style="color:#fde047;">Bấm vào từng đồng chí để xem nhật ký ngày gác, khung giờ gác và lịch sử báo vắng</p>
         </div>
         <button type="button" class="modal-close" data-close="modalStats">✕</button>
       </div>
       <div class="modal-body">
-        <div class="kpi-grid" style="margin-bottom:12px;">
-          <div class="kpi-card">
-            <div class="kpi-label">TỔNG SỐ LƯỢT GÁC</div>
-            <div class="kpi-val" id="stTotalTurns">0 lượt</div>
-            <div class="kpi-sub" id="stAvgTurns">TB: 0 ca / đồng chí</div>
+        <div class="st-kpi-grid">
+          <div class="st-kpi-card blue">
+            <div class="st-kpi-label">TỔNG SỐ LƯỢT GÁC</div>
+            <div class="st-kpi-val" id="stTotalTurns">0 <small>lượt</small></div>
+            <div class="st-kpi-sub" id="stAvgTurns">TB: ~0 ca / đồng chí</div>
           </div>
-          <div class="kpi-card" style="border-color:#fca5a5;">
-            <div class="kpi-label">CA ĐÊM SÂU (00-04H)</div>
-            <div class="kpi-val" id="stDeepTurns">0 lượt</div>
-            <div class="kpi-sub" id="stDeepPct">Chiếm 0% tổng ca</div>
+          <div class="st-kpi-card red">
+            <div class="st-kpi-label">CA ĐÊM SÂU (00-04H)</div>
+            <div class="st-kpi-val" id="stDeepTurns">0 <small>lượt</small></div>
+            <div class="st-kpi-sub" id="stDeepPct">Chiếm 0% tổng ca</div>
           </div>
-          <div class="kpi-card" style="border-color:#86efac;">
-            <div class="kpi-label">ĐỘ CÂN BẰNG ĐƠN VỊ</div>
-            <div class="kpi-val text-green" id="stFairnessPct">100%</div>
-            <div class="kpi-sub">Luân phiên tịnh tiến ca nghiêm ngặt</div>
+          <div class="st-kpi-card green">
+            <div class="st-kpi-label">ĐỘ CÂN BẰNG ĐƠN VỊ</div>
+            <div class="st-kpi-val" id="stFairnessPct">100% <small>công bằng</small></div>
+            <div class="st-kpi-sub">Luân phiên tịnh tiến ca nghiêm ngặt</div>
           </div>
         </div>
-        <div style="display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
-          <input type="text" class="input-ctrl" id="stSearchInput" placeholder="🔍 Tìm theo họ tên, cấp bậc..." style="flex:1;min-width:220px;" />
-          <select class="select-ctrl" id="stSquadFilter"></select>
-        </div>
-        <div class="stats-split">
-          <div class="table-wrap" style="max-height:360px;overflow-y:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th class="num">STT</th>
-                  <th>HỌ VÀ TÊN</th>
-                  <th>ĐƠN VỊ</th>
-                  <th class="num">TỔNG CA</th>
-                  <th class="num">ĐÊM (0-4H)</th>
-                  <th class="num">CHI TIẾT</th>
-                </tr>
-              </thead>
-              <tbody id="stTableBody"></tbody>
-            </table>
+
+        <div class="st-filter-card">
+          <input type="text" class="input-ctrl" id="stSearchInput" placeholder="Tìm theo họ tên, cấp bậc..." style="flex:1;min-width:220px;" />
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:11.5px;font-weight:800;color:#475569;">TIỂU ĐỘI:</span>
+            <select class="select-ctrl" id="stSquadFilter"></select>
           </div>
-          <div class="detail-panel" id="stDetailPanel">
-            <div style="text-align:center;color:var(--text-muted);padding-top:90px;">
+        </div>
+
+        <div class="st-split">
+          <div class="st-table-panel">
+            <div class="st-table-banner">
+              <span>BẢNG THỐNG KÊ (<span id="stTableCount">0</span> QUÂN NHÂN)</span>
+              <span class="hint">👉 Bấm vào hàng để xem chi tiết</span>
+            </div>
+            <div class="st-table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="num">STT</th>
+                    <th>HỌ VÀ TÊN</th>
+                    <th>ĐƠN VỊ</th>
+                    <th class="num">TỔNG CA</th>
+                    <th class="num">ĐÊM (0-4H)</th>
+                    <th class="num">CHI TIẾT</th>
+                  </tr>
+                </thead>
+                <tbody id="stTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="st-detail-card" id="stDetailPanel">
+            <div style="text-align:center;color:var(--text-muted);padding-top:120px;">
               <div style="font-size:32px;margin-bottom:8px;">👤</div>
               <strong>Chưa chọn đồng chí nào</strong>
-              <p style="font-size:12px;margin-top:4px;">Bấm vào bất kỳ đồng chí nào ở bảng bên trái để xem chi tiết từng ca gác, ngày gác và giờ gác.</p>
+              <p style="font-size:12px;margin-top:4px;">Bấm vào bất kỳ đồng chí nào ở bảng bên trái để xem nhật ký ngày gác, khung giờ gác và lịch sử báo vắng.</p>
             </div>
           </div>
         </div>
@@ -2018,22 +2202,58 @@
       function cloneDefaultShifts() {
         return DEFAULT_SHIFTS.map(s => Object.assign({}, s));
       }
+      function normalizeVN(str) {
+        return String(str || '')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+          .toLowerCase().trim();
+      }
       function getShifts() {
-        if (!state || !Array.isArray(state.shifts) || state.shifts.length !== 5) {
+        if (!state || !Array.isArray(state.shifts) || state.shifts.length < 1) {
           return cloneDefaultShifts();
         }
         return state.shifts.map((s, idx) => {
-          const def = DEFAULT_SHIFTS[idx];
+          const def = DEFAULT_SHIFTS[idx] || {
+            idx: idx,
+            code: `CA ${idx + 1}`,
+            time: '06:00 - 08:00',
+            short: '06h-08h',
+            desc: `Ca gác ${idx + 1}`,
+            deep: false
+          };
           const tm = String((s && s.time) || def.time).trim() || def.time;
           return {
             idx: idx,
-            code: (s && s.code) || def.code,
+            code: `CA ${idx + 1}`,
             time: tm,
             short: formatShortShiftTime(tm),
             desc: (s && s.desc != null) ? String(s.desc) : def.desc,
             deep: (s && typeof s.deep === 'boolean') ? s.deep : def.deep
           };
         });
+      }
+      function buildNextShift(existingShifts) {
+        const idx = existingShifts.length;
+        const last = existingShifts[existingShifts.length - 1];
+        let startH = 6, startM = 0;
+        if (last && last.time) {
+          const m = String(last.time).match(/[-–—]\s*(\d{1,2})\s*[:hH]\s*(\d{2})?/);
+          if (m) {
+            startH = parseInt(m[1], 10) % 24;
+            startM = m[2] ? parseInt(m[2], 10) % 60 : 0;
+          }
+        }
+        const endH = (startH + 2) % 24;
+        const tm = `${String(startH).padStart(2, '0')}:${String(startM).padStart(2, '0')} - ${String(endH).padStart(2, '0')}:${String(startM).padStart(2, '0')}`;
+        const isDeep = startH >= 0 && startH < 4;
+        return {
+          idx: idx,
+          code: `CA ${idx + 1}`,
+          time: tm,
+          short: formatShortShiftTime(tm),
+          desc: isDeep ? 'Ca đêm sâu' : `Ca gác ${idx + 1}`,
+          deep: isDeep
+        };
       }
       const ABSENCE_REASONS = ['Nghỉ phép','Trực ban','Nghỉ KGĐ','Công tác','Bệnh xá','Trực CH','Học tập','Khác'];
       const REASON_TO_CODE = {
@@ -2406,9 +2626,9 @@
               cmdTitle: uc.approvedByTitle != null ? uc.approvedByTitle : base.settings.cmdTitle,
               cmdName: uc.approvedByName != null ? uc.approvedByName : base.settings.cmdName
             },
-            shifts: (Array.isArray(uc.shifts) && uc.shifts.length === 5)
-              ? uc.shifts.map((sh, idx) => {
-                  const def = DEFAULT_SHIFTS[idx];
+            shifts: (Array.isArray(uc.shifts) && uc.shifts.length >= 1)
+              ? uc.shifts.slice(0, 12).map((sh, idx) => {
+                  const def = DEFAULT_SHIFTS[idx] || { idx, code: `CA ${idx + 1}`, time: '06:00 - 08:00', desc: `Ca gác ${idx + 1}`, deep: false };
                   const tm = (sh && sh.displayTime)
                     ? String(sh.displayTime).trim()
                     : ((sh && sh.startTime && sh.endTime) ? `${sh.startTime} - ${sh.endTime}` : def.time);
@@ -2461,13 +2681,17 @@
                   postIds.add(pid);
                 }
                 const targetSlotLen = next.shiftSlots.length;
+                const targetShiftCount = Math.max(1, next.shifts.length);
                 if (!next.schedules[dt][pid]) {
-                  next.schedules[dt][pid] = Array.from({ length: 5 }, () => new Array(targetSlotLen).fill(null));
+                  next.schedules[dt][pid] = Array.from({ length: targetShiftCount }, () => new Array(targetSlotLen).fill(null));
                 }
                 const idx = typeof a.shiftIndex === 'number'
                   ? a.shiftIndex
                   : (parseInt(String(a.shiftId || '').replace(/\D/g, ''), 10) - 1);
-                if (idx >= 0 && idx < 5) {
+                if (idx >= 0 && idx < 12) {
+                  while (next.schedules[dt][pid].length <= idx) {
+                    next.schedules[dt][pid].push(new Array(targetSlotLen).fill(null));
+                  }
                   const neededLen = Math.max(targetSlotLen, (typeof a.slotIndex === 'number' ? a.slotIndex + 1 : targetSlotLen));
                   const slotArr = normalizeShiftSlot(next.schedules[dt][pid][idx], neededLen);
                   if (typeof a.slotIndex === 'number' && a.slotIndex >= 0) {
@@ -2588,12 +2812,14 @@
 
       /* ================= CORE SCHEDULING & FAIRNESS ENGINE ================= */
       function computeSoldierStats(beforeIsoDate = null) {
+        const curShifts = getShifts();
+        const numShifts = curShifts.length;
         const stats = {};
         state.personnel.forEach(p => {
           stats[p.id] = {
             total: 0,
             deep: 0,
-            byShift: [0, 0, 0, 0, 0],
+            byShift: new Array(numShifts).fill(0),
             lastDate: null,
             lastShiftIdx: -1,
             history: []
@@ -2606,11 +2832,13 @@
           Object.keys(dayMap).forEach(postId => {
             const arr = dayMap[postId] || [];
             arr.forEach((slotVal, sIdx) => {
+              const isDeep = curShifts[sIdx] ? !!curShifts[sIdx].deep : (sIdx === 2 || sIdx === 3);
               (Array.isArray(slotVal) ? slotVal : [slotVal]).forEach(sid => {
                 if (!sid || !stats[sid]) return;
                 const st = stats[sid];
                 st.total++;
-                if (sIdx === 2 || sIdx === 3) st.deep++;
+                if (isDeep) st.deep++;
+                while (st.byShift.length <= sIdx) st.byShift.push(0);
                 st.byShift[sIdx]++;
                 if (!st.lastDate || dt >= st.lastDate) {
                   st.lastDate = dt;
@@ -2631,6 +2859,8 @@
           if (!silent) showToast('Chưa có quân nhân sẵn sàng (không vắng) để cắt gác!', 'error');
           return false;
         }
+        const curShifts = getShifts();
+        const numShifts = curShifts.length;
         const slotRoles = getShiftSlots();
         const stats = computeSoldierStats(isoDate);
         const usedToday = new Set();
@@ -2639,15 +2869,16 @@
         const pickBest = (roleCode, sIdx) => {
           const pool = eligible.filter(p => !usedToday.has(p.id) && matchesSlotRole(p.rank, roleCode));
           if (!pool.length) return null;
+          const isDeep = !!(curShifts[sIdx] && curShifts[sIdx].deep);
           pool.sort((a, b) => {
             const sa = stats[a.id];
             const sb = stats[b.id];
             if (sa.total !== sb.total) return sa.total - sb.total;
-            if (sIdx === 2 || sIdx === 3) {
+            if (isDeep) {
               if (sa.deep !== sb.deep) return sa.deep - sb.deep;
             }
-            const aMatch = (sa.lastShiftIdx >= 0 && ((sa.lastShiftIdx + 1) % 5 === sIdx)) ? 0 : 1;
-            const bMatch = (sb.lastShiftIdx >= 0 && ((sb.lastShiftIdx + 1) % 5 === sIdx)) ? 0 : 1;
+            const aMatch = (sa.lastShiftIdx >= 0 && ((sa.lastShiftIdx + 1) % numShifts === sIdx)) ? 0 : 1;
+            const bMatch = (sb.lastShiftIdx >= 0 && ((sb.lastShiftIdx + 1) % numShifts === sIdx)) ? 0 : 1;
             if (aMatch !== bMatch) return aMatch - bMatch;
             const da = sa.lastDate || '0000-00-00';
             const db = sb.lastDate || '0000-00-00';
@@ -2657,7 +2888,7 @@
           const chosen = pool[0];
           usedToday.add(chosen.id);
           stats[chosen.id].total++;
-          if (sIdx === 2 || sIdx === 3) stats[chosen.id].deep++;
+          if (isDeep) stats[chosen.id].deep++;
           return chosen.id;
         };
 
@@ -2665,7 +2896,7 @@
         let totalMissing = 0;
         state.posts.forEach(post => {
           const shiftsAssigned = [];
-          for (let sIdx = 0; sIdx < 5; sIdx++) {
+          for (let sIdx = 0; sIdx < numShifts; sIdx++) {
             const rowSlots = [];
             for (let slotIdx = 0; slotIdx < slotRoles.length; slotIdx++) {
               const rc = slotRoles[slotIdx];
@@ -2884,13 +3115,22 @@
         if (crewSumEl) crewSumEl.textContent = summarizeCrewConfig(slotRoles);
 
         const curShifts = getShifts();
+        const countTag = document.getElementById('ruleShiftCountTag');
+        if (countTag) countTag.textContent = `QUY TẮC XOAY VÒNG ${curShifts.length} CA`;
         const ruleSum = document.getElementById('ruleShiftsSummary');
         if (ruleSum) ruleSum.textContent = curShifts.map(s => s.time).join(' • ');
         const exA = document.getElementById('ruleShiftExampleA');
         const exB = document.getElementById('ruleShiftExampleB');
-        if (exA) exA.textContent = curShifts[2].time;
-        if (exB) exB.textContent = curShifts[3].time;
+        if (exA) exA.textContent = (curShifts[2] || curShifts[0]).time;
+        if (exB) exB.textContent = (curShifts[3] || curShifts[1] || curShifts[0]).time;
 
+        if (window.innerWidth > 1120) {
+          grid.style.gridTemplateColumns = curShifts.length <= 5
+            ? `repeat(${curShifts.length}, minmax(0, 1fr))`
+            : 'repeat(5, minmax(0, 1fr))';
+        } else {
+          grid.style.gridTemplateColumns = '';
+        }
         grid.innerHTML = '';
         curShifts.forEach(sh => {
           const slotArr = normalizeShiftSlot(assigned[sh.idx], slotRoles.length);
@@ -2947,7 +3187,7 @@
             const val = timeInp.value.trim();
             if (!val) { timeInp.value = sh.time; return; }
             if (val === sh.time) return;
-            if (!Array.isArray(state.shifts) || state.shifts.length !== 5) state.shifts = cloneDefaultShifts();
+            if (!Array.isArray(state.shifts) || state.shifts.length < 1) state.shifts = cloneDefaultShifts();
             state.shifts[sh.idx].time = val;
             state.shifts[sh.idx].short = formatShortShiftTime(val);
             saveState();
@@ -2961,7 +3201,7 @@
           const commitDesc = () => {
             const val = descInp.value.trim();
             if (val === sh.desc) return;
-            if (!Array.isArray(state.shifts) || state.shifts.length !== 5) state.shifts = cloneDefaultShifts();
+            if (!Array.isArray(state.shifts) || state.shifts.length < 1) state.shifts = cloneDefaultShifts();
             state.shifts[sh.idx].desc = val;
             saveState();
           };
@@ -2980,31 +3220,44 @@
       function renderWeeklyView() {
         const endIso = addDays(selectedDate, 6);
         document.getElementById('weekRangeLbl').textContent = `${fmtVNDate(selectedDate)} → ${fmtVNDate(endIso)}`;
-        document.getElementById('weekStatsSub').textContent = `Theo dõi số lượng ca gác (Ca 1 → Ca 5) trong 7 ngày (từ ${fmtVNDate(selectedDate)} đến ${fmtVNDate(endIso)})`;
+        const curShifts = getShifts();
+        const numShifts = curShifts.length;
+        document.getElementById('weekStatsSub').textContent = `Theo dõi số lượng ca gác (Ca 1 → Ca ${numShifts}) trong 7 ngày (từ ${fmtVNDate(selectedDate)} đến ${fmtVNDate(endIso)})`;
 
         const dates = [];
         for (let i = 0; i < 7; i++) dates.push(addDays(selectedDate, i));
 
-        // Sync weekly shift header times
-        getShifts().forEach((sh, i) => {
-          const th = document.getElementById(`wkThShift${i}`);
-          if (th) th.textContent = `${sh.deep ? '🌙 ' : ''}Ca ${i + 1} (${sh.time})`;
-        });
+        // Dynamic weekly matrix header
+        const mHead = document.getElementById('weekMatrixHeadRow');
+        if (mHead) {
+          mHead.innerHTML = '<th>Ngày / Thứ</th>' +
+            curShifts.map((sh, i) => `<th>${sh.deep ? '🌙 ' : ''}Ca ${i + 1} (${escHtml(sh.time)})</th>`).join('') +
+            '<th>Mật khẩu Hỏi - Đáp</th>';
+        }
+        // Dynamic weekly stats header
+        const sHead = document.getElementById('weekStatsHeadRow');
+        if (sHead) {
+          sHead.innerHTML = '<th class="num">STT</th><th>Họ và tên</th><th>Cấp bậc</th><th>Tiểu đội</th>' +
+            curShifts.map((sh, i) => `<th class="num">${sh.deep ? '🌙 ' : ''}Ca ${i + 1} (${escHtml(sh.short)})</th>`).join('') +
+            '<th class="num">Ca Đêm Sâu</th><th class="num">Tổng Số Ca</th><th class="num">Vắng Tuần Này</th>';
+        }
+
         // Matrix body
         const mBody = document.getElementById('weekMatrixBody');
         mBody.innerHTML = dates.map(dt => {
-          const arr = (state.schedules[dt] && state.schedules[dt][selectedPostId]) || [null,null,null,null,null];
+          const rawArr = (state.schedules[dt] && state.schedules[dt][selectedPostId]) || [];
           const pw = state.passwords[dt] || { challenge: '', response: '' };
-          const cells = arr.map(slotVal => {
-            const slots = normalizeShiftSlot(slotVal);
+          const cells = [];
+          for (let sIdx = 0; sIdx < numShifts; sIdx++) {
+            const slots = normalizeShiftSlot(rawArr[sIdx]);
             const lines = slots.map((sid, idx) => {
               const p = state.personnel.find(x => x.id === sid);
               if (!p) return `<div style="color:#9ca3af;font-size:10.5px;">${idx + 1}. —</div>`;
               const tag = idx === 0 ? '★ ' : '';
               return `<div style="font-size:11px;line-height:1.3;${idx === 0 ? 'color:#991b1b;font-weight:700;' : ''}">${tag}${escHtml(p.rank)} ${escHtml(p.name)}</div>`;
             }).join('');
-            return lines || '<span style="color:#9ca3af;">—</span>';
-          });
+            cells.push(lines || '<span style="color:#9ca3af;">—</span>');
+          }
           return `<tr>
             <td><strong>${fmtVNDate(dt)}</strong><br><span style="font-size:11px;color:var(--text-muted);">${getVNWeekday(dt)}</span></td>
             ${cells.map(c => `<td>${c}</td>`).join('')}
@@ -3014,14 +3267,14 @@
 
         // Weekly stats table
         populateSquadFilter('wkSquadFilter', 'Tất cả tiểu đội');
-        const q = (document.getElementById('wkSearchInput').value || '').trim().toLowerCase();
+        const q = normalizeVN(document.getElementById('wkSearchInput').value);
         const sq = document.getElementById('wkSquadFilter').value;
 
         let totalWeekTurns = 0;
         let totalWeekDeep = 0;
         const perSol = {};
         state.personnel.forEach(p => {
-          perSol[p.id] = { p, ca: [0,0,0,0,0], deep: 0, total: 0, absDays: 0 };
+          perSol[p.id] = { p, ca: new Array(numShifts).fill(0), deep: 0, total: 0, absDays: 0 };
         });
 
         dates.forEach(dt => {
@@ -3030,12 +3283,13 @@
           const dayObj = state.schedules[dt] || {};
           Object.keys(dayObj).forEach(pid => {
             (dayObj[pid] || []).forEach((slotVal, sIdx) => {
-              normalizeShiftSlot(slotVal).forEach(sid => {
+              const isDeep = curShifts[sIdx] ? !!curShifts[sIdx].deep : (sIdx === 2 || sIdx === 3);
+              (Array.isArray(slotVal) ? slotVal : [slotVal]).forEach(sid => {
                 if (!sid || !perSol[sid]) return;
-                perSol[sid].ca[sIdx]++;
+                if (sIdx < numShifts) perSol[sid].ca[sIdx]++;
                 perSol[sid].total++;
                 totalWeekTurns++;
-                if (sIdx === 2 || sIdx === 3) { perSol[sid].deep++; totalWeekDeep++; }
+                if (isDeep) { perSol[sid].deep++; totalWeekDeep++; }
               });
             });
           });
@@ -3047,7 +3301,7 @@
         document.getElementById('wkParticipants').textContent = `${participating} / ${state.personnel.length} đ/c`;
 
         const rows = Object.values(perSol)
-          .filter(x => (!sq || x.p.squad === sq) && (!q || `${x.p.name} ${x.p.rank} ${x.p.squad}`.toLowerCase().includes(q)))
+          .filter(x => (!sq || x.p.squad === sq) && (!q || normalizeVN(`${x.p.name} ${x.p.rank} ${x.p.squad}`).includes(q)))
           .sort((a, b) => b.total - a.total || b.deep - a.deep || a.p.name.localeCompare(b.p.name, 'vi'));
 
         const tbody = document.getElementById('weekStatsBody');
@@ -3073,10 +3327,15 @@
         populateSquadFilter('attSquadFilter', `Toàn đơn vị (${state.personnel.length} đ/c)`);
 
         const sq = document.getElementById('attSquadFilter').value;
+        const attQ = normalizeVN((document.getElementById('attSearchInput') || {}).value || '');
         const absMap = state.absences[selectedDate] || {};
         const stats = computeSoldierStats();
 
-        const filtered = state.personnel.filter(p => !sq || p.squad === sq);
+        const filtered = state.personnel.filter(p => {
+          if (sq && p.squad !== sq) return false;
+          if (attQ && !normalizeVN(`${p.name} ${p.rank} ${p.squad} ${p.role}`).includes(attQ)) return false;
+          return true;
+        });
         const absCount = filtered.filter(p => absMap[p.id]).length;
         const presCount = filtered.length - absCount;
 
@@ -3086,6 +3345,10 @@
 
         const list = document.getElementById('attendanceList');
         list.innerHTML = '';
+        if (!filtered.length) {
+          list.innerHTML = '<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:13px;">Không tìm thấy quân nhân nào phù hợp với từ khóa tìm kiếm.</div>';
+          return;
+        }
         filtered.forEach(p => {
           const reason = absMap[p.id] || '';
           const isAbs = !!reason;
@@ -3251,52 +3514,88 @@
         `;
       }
 
+      const ABSENCE_FULL_LABELS = {
+        'Nghỉ phép': 'Đi phép (Tranh thủ / Phép năm)',
+        'Trực ban': 'Trực ban đơn vị',
+        'Nghỉ KGĐ': 'Nghỉ kế hoạch gia đình',
+        'Công tác': 'Đi công tác',
+        'Bệnh xá': 'Nghỉ bệnh xá / Ốm',
+        'Trực CH': 'Trực chỉ huy',
+        'Học tập': 'Học tập / Tập huấn',
+        'Khác': 'Lý do khác'
+      };
+      function getShortVNWeekday(iso) {
+        const d = parseIsoDate(iso).getDay();
+        return d === 0 ? 'Chủ Nhật' : `Thứ ${d + 1}`;
+      }
+
       function renderStatsModal() {
         const m = computeFairnessMetrics();
-        document.getElementById('stTotalTurns').textContent = `${m.sum} lượt`;
+        document.getElementById('stTotalTurns').innerHTML = `${m.sum} <small>lượt</small>`;
         document.getElementById('stAvgTurns').textContent = `TB: ~${m.avg.toFixed(1)} ca / đồng chí`;
-        document.getElementById('stDeepTurns').textContent = `${m.deepSum} lượt`;
+        document.getElementById('stDeepTurns').innerHTML = `${m.deepSum} <small>lượt</small>`;
         const deepPct = m.sum ? Math.round((m.deepSum / m.sum) * 100) : 0;
         document.getElementById('stDeepPct').textContent = `Chiếm ${deepPct}% tổng ca`;
-        document.getElementById('stFairnessPct').textContent = `${m.balance}% công bằng`;
+        document.getElementById('stFairnessPct').innerHTML = `${m.balance}% <small>công bằng</small>`;
 
         populateSquadFilter('stSquadFilter', 'Tất cả tiểu đội');
-        const q = (document.getElementById('stSearchInput').value || '').trim().toLowerCase();
+        const q = normalizeVN(document.getElementById('stSearchInput').value);
         const sq = document.getElementById('stSquadFilter').value;
 
+        const curShifts = getShifts();
         const rows = state.personnel
-          .map(p => ({ p, st: m.stats[p.id] || { total: 0, deep: 0, byShift: [0,0,0,0,0], history: [] } }))
-          .filter(x => (!sq || x.p.squad === sq) && (!q || `${x.p.name} ${x.p.rank}`.toLowerCase().includes(q)))
-          .sort((a, b) => b.st.total - a.st.total || a.p.name.localeCompare(b.p.name, 'vi'));
+          .map(p => ({ p, st: m.stats[p.id] || { total: 0, deep: 0, byShift: new Array(curShifts.length).fill(0), history: [] } }))
+          .filter(x => (!sq || x.p.squad === sq) && (!q || normalizeVN(`${x.p.name} ${x.p.rank} ${x.p.squad}`).includes(q)))
+          .sort((a, b) => b.st.total - a.st.total || b.st.deep - a.st.deep || a.p.name.localeCompare(b.p.name, 'vi'));
+
+        const countEl = document.getElementById('stTableCount');
+        if (countEl) countEl.textContent = rows.length;
+
+        if (rows.length && (!activeStatsSoldierId || !rows.some(r => r.p.id === activeStatsSoldierId))) {
+          activeStatsSoldierId = rows[0].p.id;
+        }
 
         const tbody = document.getElementById('stTableBody');
         tbody.innerHTML = '';
+        let activeRowObj = null;
         rows.forEach((r, idx) => {
+          const isActive = activeStatsSoldierId === r.p.id;
+          if (isActive) activeRowObj = r;
           const tr = document.createElement('tr');
           tr.style.cursor = 'pointer';
-          if (activeStatsSoldierId === r.p.id) tr.style.background = '#fef3c7';
+          if (isActive) tr.className = 'st-row-active';
           tr.innerHTML = `
-            <td class="num">${idx + 1}</td>
-            <td><span style="color:var(--red-primary);font-size:11.5px;font-weight:700;">${escHtml(r.p.rank)}</span> <strong>${escHtml(r.p.name)}</strong></td>
-            <td>${escHtml(r.p.squad || '-')}</td>
-            <td class="num">${r.st.total}</td>
-            <td class="num text-red">${r.st.deep}</td>
-            <td class="num"><span style="color:var(--red-bright);font-weight:700;">Xem →</span></td>
+            <td class="num" style="color:#64748b;">${idx + 1}</td>
+            <td><span style="color:#b91c1c;font-size:11.5px;font-weight:700;">${escHtml(r.p.rank)}</span> <strong>${escHtml(r.p.name)}</strong></td>
+            <td style="color:#475569;font-weight:${isActive ? '700' : '500'};">${escHtml(r.p.squad || '-')}</td>
+            <td class="num" style="font-weight:800;">${r.st.total}</td>
+            <td class="num" style="color:#dc2626;font-weight:800;">${r.st.deep}</td>
+            <td class="num"><span style="color:#b91c1c;font-weight:700;font-size:11.5px;">${isActive ? 'Đang chọn →' : 'Xem →'}</span></td>
           `;
           tr.addEventListener('click', () => {
             activeStatsSoldierId = r.p.id;
             renderStatsModal();
-            renderSoldierDetail(r.p, r.st);
           });
           tbody.appendChild(tr);
         });
+
+        if (activeRowObj) {
+          renderSoldierDetail(activeRowObj.p, activeRowObj.st);
+        } else {
+          document.getElementById('stDetailPanel').innerHTML = `
+            <div style="text-align:center;color:var(--text-muted);padding-top:120px;">
+              <div style="font-size:32px;margin-bottom:8px;">👤</div>
+              <strong>Không tìm thấy đồng chí nào</strong>
+            </div>`;
+        }
       }
 
       function renderSoldierDetail(p, st) {
         const panel = document.getElementById('stDetailPanel');
+        const curShifts = getShifts();
         const postName = id => {
           const f = state.posts.find(x => x.id === id);
-          return f ? f.name : 'Vọng gác';
+          return f ? f.name : 'VỌNG GÁC';
         };
         const absHist = [];
         Object.keys(state.absences).sort().reverse().forEach(dt => {
@@ -3304,26 +3603,52 @@
             absHist.push({ date: dt, reason: state.absences[dt][p.id] });
           }
         });
-        const histRows = st.history.slice().reverse().slice(0, 20).map(h =>
-          `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #eee;font-size:12px;">
-            <span><strong>${fmtVNDate(h.date)}</strong> • ${escHtml(postName(h.postId))}</span>
-            <span class="rank-tag">${getShifts()[h.shiftIdx].code} (${getShifts()[h.shiftIdx].short})</span>
-          </div>`
-        ).join('') || '<div style="font-size:12px;color:var(--text-muted);">Chưa có lịch sử gác.</div>';
 
+        const histCards = st.history.slice().reverse().map(h => {
+          const sh = curShifts[h.shiftIdx] || { code: `CA ${h.shiftIdx + 1}`, time: '' };
+          return `
+            <div class="st-shift-log-item">
+              <div>
+                <div style="font-size:12px;"><strong style="color:#b91c1c;">${getShortVNWeekday(h.date)}</strong> <span style="color:#334155;">(${fmtVNDate(h.date)})</span></div>
+                <div style="font-size:10.5px;color:#64748b;margin-top:2px;">📍 ${escHtml(postName(h.postId))}</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:12px;font-weight:800;color:#b91c1c;">Ca ${h.shiftIdx + 1}</div>
+                <div style="font-size:10.5px;color:#64748b;">${escHtml(sh.time)}</div>
+              </div>
+            </div>`;
+        }).join('') || '<div style="font-size:12px;color:var(--text-muted);padding:8px 0;">Chưa có lịch sử gác.</div>';
+
+        const absCards = absHist.map(a => `
+          <div class="st-abs-log-item">
+            <strong>${getShortVNWeekday(a.date)} (${fmtVNDate(a.date)})</strong>
+            <span>${escHtml(ABSENCE_FULL_LABELS[a.reason] || a.reason)}</span>
+          </div>
+        `).join('') || '<div style="font-size:12px;color:var(--text-muted);padding:4px 0;">Không có lịch sử báo vắng.</div>';
+
+        const gridCols = Math.min(curShifts.length, 6);
         panel.innerHTML = `
-          <div style="border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:10px;">
-            <span class="rank-tag">${escHtml(p.rank)}</span>
-            <h4 style="font-size:16px;color:var(--red-primary);margin-top:4px;">${escHtml(p.name)}</h4>
-            <div style="font-size:12px;color:var(--text-muted);">Đơn vị: ${escHtml(p.squad || '-')} • Chức vụ: ${escHtml(p.role || '-')} • Tổng: <strong>${st.total} ca</strong> (${st.deep} đêm sâu)</div>
+          <div class="st-soldier-hero">
+            <div>
+              <div style="font-size:10px;font-weight:800;color:#92400e;letter-spacing:0.3px;">NHẬT KÝ TRỰC GÁC QUÂN NHÂN:</div>
+              <div style="font-size:15px;font-weight:900;color:#b91c1c;margin-top:2px;">${escHtml(p.rank)} ${escHtml(p.name)}</div>
+              <div style="font-size:11.5px;color:#64748b;margin-top:1px;">${escHtml(p.squad || '-')} • ${escHtml(p.role || 'Chiến sĩ')}</div>
+            </div>
+            <div style="text-align:right;white-space:nowrap;">
+              <div style="font-size:20px;font-weight:900;color:#dc2626;line-height:1.1;">${st.total} <span style="font-size:11.5px;font-weight:600;color:#64748b;">ca</span></div>
+              <div style="font-size:11px;font-weight:700;color:#b91c1c;">${st.deep} ca đêm sâu</div>
+            </div>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px;text-align:center;">
-            ${getShifts().map((sh, i) => `<div style="background:#fef9c3;border-radius:6px;padding:5px 2px;font-size:11px;"><strong>${sh.code}</strong><div style="font-size:14px;font-weight:800;color:var(--red-primary);">${st.byShift[i]}</div></div>`).join('')}
+
+          <div style="display:grid;grid-template-columns:repeat(${gridCols},minmax(0,1fr));gap:5px;margin-bottom:8px;text-align:center;">
+            ${curShifts.map((sh, i) => `<div style="background:#fef9c3;border:1px solid #fde047;border-radius:6px;padding:4px 2px;font-size:10.5px;"><strong>${sh.code}</strong><div style="font-size:13.5px;font-weight:800;color:#b91c1c;">${st.byShift[i] || 0}</div></div>`).join('')}
           </div>
-          <div style="font-size:12px;font-weight:800;color:var(--red-dark);margin-bottom:4px;">NHẬT KÝ CA GÁC GẦN NHẤT:</div>
-          <div style="max-height:150px;overflow-y:auto;margin-bottom:10px;">${histRows}</div>
-          <div style="font-size:12px;font-weight:800;color:var(--red-dark);margin-bottom:4px;">LỊCH SỬ BÁO VẮNG (${absHist.length} ngày):</div>
-          <div style="font-size:12px;color:var(--text-muted);">${absHist.slice(0, 8).map(a => `${fmtVNDate(a.date)} (${escHtml(a.reason)})`).join(', ') || 'Không có'}</div>
+
+          <div class="st-section-lbl">🕒 CÁC CA ĐÃ GÁC (${st.history.length} CA):</div>
+          <div class="st-shift-log-list">${histCards}</div>
+
+          <div class="st-section-lbl absent">👥 LỊCH SỬ BÁO VẮNG (${absHist.length} NGÀY):</div>
+          <div class="st-abs-log-list">${absCards}</div>
         `;
       }
 
@@ -3410,7 +3735,7 @@
           row.querySelector('button').addEventListener('click', () => {
             if (!state.schedules[pendingSwap.isoDate]) state.schedules[pendingSwap.isoDate] = {};
             if (!state.schedules[pendingSwap.isoDate][pendingSwap.postId]) {
-              state.schedules[pendingSwap.isoDate][pendingSwap.postId] = Array.from({ length: 5 }, () => new Array(getShiftSlots().length).fill(null));
+              state.schedules[pendingSwap.isoDate][pendingSwap.postId] = Array.from({ length: getShifts().length }, () => new Array(getShiftSlots().length).fill(null));
             }
             const curSlot = normalizeShiftSlot(state.schedules[pendingSwap.isoDate][pendingSwap.postId][pendingSwap.shiftIdx]);
             curSlot[pendingSwap.slotIdx] = p.id;
@@ -3548,25 +3873,29 @@
 
         // Main Guard Table (All guard posts for selectedDate)
         const tblBorders = `<w:tblBorders><w:top w:val="single" w:sz="6" w:color="000000"/><w:left w:val="single" w:sz="6" w:color="000000"/><w:bottom w:val="single" w:sz="6" w:color="000000"/><w:right w:val="single" w:sz="6" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:color="000000"/></w:tblBorders>`;
+        const curShifts = getShifts();
+        const colW = Math.floor(13000 / Math.max(1, curShifts.length));
         let rowsXml = `<w:tr>` +
           wCell(wP('VỌNG GÁC', { align: 'center', bold: true, size: 12 }), 2200, 'F3E5AB') +
-          getShifts().map(sh => wCell(wP(`${sh.code}\n(${sh.time})`, { align: 'center', bold: true, size: 11.5 }), 2600, sh.deep ? 'FDE68A' : 'F3E5AB')).join('') +
+          curShifts.map(sh => wCell(wP(`${sh.code}\n(${sh.time})`, { align: 'center', bold: true, size: 11 }), colW, sh.deep ? 'FDE68A' : 'F3E5AB')).join('') +
           `</w:tr>`;
 
         const dayObj = state.schedules[selectedDate] || {};
         state.posts.forEach((post, idx) => {
-          const arr = dayObj[post.id] || [null,null,null,null,null];
+          const rawArr = dayObj[post.id] || [];
+          const cellsXml = [];
+          for (let sIdx = 0; sIdx < curShifts.length; sIdx++) {
+            const slots = normalizeShiftSlot(rawArr[sIdx]);
+            const parts = slots.map((sid, si) => {
+              const p = state.personnel.find(x => x.id === sid);
+              if (!p) return wP(`${si + 1}. —`, { align: 'left', size: 10.5, after: 20 });
+              return wP(`${si + 1}. ${p.rank} ${p.name}`, { align: 'left', bold: si === 0, size: 10.5, after: 20 });
+            }).join('');
+            cellsXml.push(wCell(parts || wP('—', { align: 'center', size: 11 }), colW));
+          }
           rowsXml += `<w:tr>` +
             wCell(wP(`VG ${idx+1}: ${post.name}`, { align: 'center', bold: true, size: 12 }), 2200) +
-            arr.map(slotVal => {
-              const slots = normalizeShiftSlot(slotVal);
-              const parts = slots.map((sid, idx) => {
-                const p = state.personnel.find(x => x.id === sid);
-                if (!p) return wP(`${idx + 1}. —`, { align: 'left', size: 10.5, after: 20 });
-                return wP(`${idx + 1}. ${p.rank} ${p.name}`, { align: 'left', bold: idx === 0, size: 10.5, after: 20 });
-              }).join('');
-              return wCell(parts || wP('—', { align: 'center', size: 11 }), 2600);
-            }).join('') +
+            cellsXml.join('') +
             `</w:tr>`;
         });
 
@@ -4082,14 +4411,39 @@
         document.getElementById('btnExportDocxMain').addEventListener('click', exportWordDocx);
         document.getElementById('btnExportDocxBottom').addEventListener('click', exportWordDocx);
 
-        // Reset shift times button
+        // Add / Remove / Reset shifts buttons
+        const btnAddShift = document.getElementById('btnAddShift');
+        if (btnAddShift) {
+          btnAddShift.addEventListener('click', () => {
+            const cur = getShifts().slice();
+            if (cur.length >= 12) { showToast('Tối đa 12 ca gác mỗi ngày!', 'error'); return; }
+            const nextSh = buildNextShift(cur);
+            cur.push(nextSh);
+            state.shifts = cur;
+            saveState();
+            renderAll();
+            showToast(`Đã thêm ${nextSh.code} (${nextSh.time}) — tổng ${cur.length} ca gác!`);
+          });
+        }
+        const btnRemoveShift = document.getElementById('btnRemoveShift');
+        if (btnRemoveShift) {
+          btnRemoveShift.addEventListener('click', () => {
+            const cur = getShifts().slice();
+            if (cur.length <= 1) { showToast('Phải có ít nhất 1 ca gác!', 'error'); return; }
+            const removed = cur.pop();
+            state.shifts = cur;
+            saveState();
+            renderAll();
+            showToast(`Đã bớt ${removed.code} — còn ${cur.length} ca gác!`);
+          });
+        }
         const btnResetShiftTimes = document.getElementById('btnResetShiftTimes');
         if (btnResetShiftTimes) {
           btnResetShiftTimes.addEventListener('click', () => {
             state.shifts = cloneDefaultShifts();
             saveState();
             renderAll();
-            showToast('Đã khôi phục 5 khung giờ gác mặc định!');
+            showToast('Đã khôi phục 5 ca gác & khung giờ mặc định!');
           });
         }
 
@@ -4099,6 +4453,8 @@
 
         // Attendance actions
         document.getElementById('attSquadFilter').addEventListener('change', renderAttendanceTab);
+        const attSearchEl = document.getElementById('attSearchInput');
+        if (attSearchEl) attSearchEl.addEventListener('input', renderAttendanceTab);
         document.getElementById('btnClearAbsences').addEventListener('click', () => {
           state.absences[selectedDate] = {};
           saveState();
