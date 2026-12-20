@@ -17,7 +17,7 @@ from docx.shared import Cm, Pt
 import openpyxl
 
 
-APP_TITLE = "Hệ Thống Quản Lý Cắt Gác Tự Động - PTM - BCHQS TP Đà Nẵng"
+APP_TITLE = "Hệ Thống Quản Lý Cắt Gác Tự Động - Tiểu đoàn 97"
 SHIFTS = [
     ("CA 1", "18:00 - 22:00"),
     ("CA 2", "22:00 - 00:00"),
@@ -210,8 +210,8 @@ class DesktopAPI:
             c0, c1 = ht.rows[0].cells
             p0 = c0.paragraphs[0]
             p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            format_run(p0.add_run((settings.get("parentUnit") or "BCHQS TP ĐÀ NẴNG") + "\n"), size=12)
-            format_run(p0.add_run(settings.get("unitName") or "PHÒNG THAM MƯU"), size=13, bold=True)
+            format_run(p0.add_run((settings.get("parentUnit") or "BTL PHÁO BINH-TÊN LỬA") + "\n"), size=12)
+            format_run(p0.add_run(settings.get("unitName") or "TIỂU ĐOÀN 97"), size=13, bold=True)
 
             p1 = c1.paragraphs[0]
             p1.alignment = WD_ALIGN_PARAGRAPH.CENTER
