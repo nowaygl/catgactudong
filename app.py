@@ -17,7 +17,7 @@ from docx.shared import Cm, Pt
 import openpyxl
 
 
-APP_TITLE = "Hệ Thống Quản Lý Cắt Gác Tự Động - Tiểu đoàn 97"
+APP_TITLE = "Hệ Thống Quản Lý Cắt Gác Tự Động - PTM - BCHQS TP Đà Nẵng"
 SHIFTS = [
     ("CA 1", "18:00 - 22:00"),
     ("CA 2", "22:00 - 00:00"),
@@ -210,8 +210,8 @@ class DesktopAPI:
             c0, c1 = ht.rows[0].cells
             p0 = c0.paragraphs[0]
             p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            format_run(p0.add_run((settings.get("parentUnit") or "BTL PHÁO BINH-TÊN LỬA") + "\n"), size=12)
-            format_run(p0.add_run(settings.get("unitName") or "TIỂU ĐOÀN 97"), size=13, bold=True)
+            format_run(p0.add_run((settings.get("parentUnit") or "BCHQS TP ĐÀ NẴNG") + "\n"), size=12)
+            format_run(p0.add_run(settings.get("unitName") or "PHÒNG THAM MƯU"), size=13, bold=True)
 
             p1 = c1.paragraphs[0]
             p1.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -268,14 +268,25 @@ class DesktopAPI:
 
                 assigned = sched.get(post.get("id", ""), [None] * 5)
                 for c_idx in range(5):
-                    sid = assigned[c_idx] if c_idx < len(assigned) else None
-                    sol = personnel.get(sid)
+                    slot_val = assigned[c_idx] if c_idx < len(assigned) else None
+                    slot_ids = slot_val if isinstance(slot_val, list) else [slot_val]
                     para = row_cells[c_idx + 1].paragraphs[0]
-                    para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                    if sol:
-                        format_run(para.add_run(f"{sol.get('rank', '')} {sol.get('name', '')}\n"), size=12, bold=True)
-                        format_run(para.add_run(f"{sol.get('squad', '')} - {sol.get('role', '')}"), size=11, italic=True)
-                    else:
+                    para.alignment = WD_ALIGN_PARAGRAPH.LEFT if len(slot_ids) > 1 else WD_ALIGN_PARAGRAPH.CENTER
+                    valid_any = False
+                    for s_i, sid in enumerate(slot_ids):
+                        sol = personnel.get(sid) if sid else None
+                        prefix = f"{s_i + 1}. " if len(slot_ids) > 1 else ""
+                        suffix = "\n" if s_i < len(slot_ids) - 1 else ""
+                        if sol:
+                            valid_any = True
+                            format_run(
+                                para.add_run(f"{prefix}{sol.get('rank', '')} {sol.get('name', '')}{suffix}"),
+                                size=10.5 if len(slot_ids) > 1 else 12,
+                                bold=(s_i == 0),
+                            )
+                        elif len(slot_ids) > 1:
+                            format_run(para.add_run(f"{prefix}—{suffix}"), size=10.5)
+                    if not valid_any and len(slot_ids) == 1:
                         format_run(para.add_run("—"), size=12)
 
             abs_items = []

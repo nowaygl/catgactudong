@@ -2,7 +2,7 @@
 AppId={{97B8D4E2-4C3A-4F81-9E12-77A097C4B901}
 AppName=Hệ Thống Quản Lý Cắt Gác Tự Động
 AppVersion=1.0.0
-AppPublisher=Tô Xuân Huy - Tiểu đoàn 97 - BTL Pháo Binh-Tên Lửa
+AppPublisher=Phạm Hữu Trần Tiến - PTM - BCHQS TP Đà Nẵng
 DefaultDirName={autopf}\HeThong_CatGac_TuDong
 DefaultGroupName=Hệ Thống Quản Lý Cắt Gác Tự Động
 AllowNoIcons=yes
