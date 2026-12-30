@@ -1,6 +1,6 @@
 # HỆ THỐNG QUẢN LÝ CẮT GÁC TỰ ĐỘNG - QĐND VIỆT NAM
 
-**Tác giả:** Phạm Hữu Trần Tiến - PTM - BCHQS TP Đà Nẵng  
+**Tác giả:** Phạm Tiến Đạt - Tiểu đoàn 1 - Lữ đoàn 96  
 **Phiên bản:** 1.0.0 (Offline 100%)  
 **Mật khẩu đăng nhập mặc định:** `123456` (có thể đổi mật khẩu bất cứ lúc nào trong mục **Đổi mật khẩu**).
 

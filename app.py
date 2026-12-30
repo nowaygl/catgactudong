@@ -17,7 +17,7 @@ from docx.shared import Cm, Pt
 import openpyxl
 
 
-APP_TITLE = "Hệ Thống Quản Lý Cắt Gác Tự Động - PTM - BCHQS TP Đà Nẵng"
+APP_TITLE = "Hệ Thống Quản Lý Cắt Gác Tự Động - Tiểu đoàn 1 - Lữ đoàn 96"
 SHIFTS = [
     ("CA 1", "18:00 - 22:00"),
     ("CA 2", "22:00 - 00:00"),
@@ -210,8 +210,8 @@ class DesktopAPI:
             c0, c1 = ht.rows[0].cells
             p0 = c0.paragraphs[0]
             p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            format_run(p0.add_run((settings.get("parentUnit") or "BCHQS TP ĐÀ NẴNG") + "\n"), size=12)
-            format_run(p0.add_run(settings.get("unitName") or "PHÒNG THAM MƯU"), size=13, bold=True)
+            format_run(p0.add_run((settings.get("parentUnit") or "LỮ ĐOÀN 96") + "\n"), size=12)
+            format_run(p0.add_run(settings.get("unitName") or "TIỂU ĐOÀN 1"), size=13, bold=True)
 
             p1 = c1.paragraphs[0]
             p1.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -237,7 +237,21 @@ class DesktopAPI:
             rs = pw.get("response") or "................"
             format_run(pwp.add_run(f"Mật khẩu canh gác: HỎI: {ch}   —   ĐÁP: {rs}"), size=12.5, bold=True)
 
-            tbl = doc.add_table(rows=1 + len(posts), cols=6)
+            req_shifts = data.get("shifts")
+            if isinstance(req_shifts, list) and len(req_shifts) >= 1:
+                shift_list = [
+                    (
+                        s.get("code") or f"CA {i + 1}",
+                        s.get("time") or "",
+                        bool(s.get("deep", i in (2, 3))),
+                    )
+                    for i, s in enumerate(req_shifts)
+                ]
+            else:
+                shift_list = [(c, t, i in (2, 3)) for i, (c, t) in enumerate(SHIFTS)]
+
+            num_shifts = len(shift_list)
+            tbl = doc.add_table(rows=1 + len(posts), cols=1 + num_shifts)
             tbl.style = "Table Grid"
             tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
 
@@ -246,19 +260,11 @@ class DesktopAPI:
             format_run(hdr_cells[0].paragraphs[0].add_run("VỌNG GÁC"), size=12, bold=True)
             set_cell_shading(hdr_cells[0], "F3E5AB")
 
-            req_shifts = data.get("shifts")
-            if isinstance(req_shifts, list) and len(req_shifts) == 5:
-                shift_list = [
-                    (s.get("code") or SHIFTS[i][0], s.get("time") or SHIFTS[i][1])
-                    for i, s in enumerate(req_shifts)
-                ]
-            else:
-                shift_list = SHIFTS
-            for i, (code, tm) in enumerate(shift_list):
+            for i, (code, tm, is_deep) in enumerate(shift_list):
                 cell = hdr_cells[i + 1]
                 cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
-                format_run(cell.paragraphs[0].add_run(f"{code}\n({tm})"), size=11.5, bold=True)
-                set_cell_shading(cell, "FDE68A" if i in (2, 3) else "F3E5AB")
+                format_run(cell.paragraphs[0].add_run(f"{code}\n({tm})"), size=11, bold=True)
+                set_cell_shading(cell, "FDE68A" if is_deep else "F3E5AB")
 
             for r_idx, post in enumerate(posts):
                 row_cells = tbl.rows[r_idx + 1].cells
@@ -266,8 +272,8 @@ class DesktopAPI:
                 p_cell.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 format_run(p_cell.add_run(f"VG {r_idx + 1}: {post.get('name', '')}"), size=12, bold=True)
 
-                assigned = sched.get(post.get("id", ""), [None] * 5)
-                for c_idx in range(5):
+                assigned = sched.get(post.get("id", ""), [None] * num_shifts)
+                for c_idx in range(num_shifts):
                     slot_val = assigned[c_idx] if c_idx < len(assigned) else None
                     slot_ids = slot_val if isinstance(slot_val, list) else [slot_val]
                     para = row_cells[c_idx + 1].paragraphs[0]
